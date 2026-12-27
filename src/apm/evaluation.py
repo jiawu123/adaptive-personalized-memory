@@ -157,7 +157,7 @@ def _state_correct(scenario: Dict[str, object], memories: List[Memory]) -> bool:
             )
             for expected in expected_records
         )
-        return records_match and len(active) == scenario.get("active_count", len(active))
+        return records_match
     superseded = [item for item in memories if item.status == MemoryStatus.SUPERSEDED]
     return (
         _contains_all(active, scenario.get("expected_active", []))

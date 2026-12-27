@@ -94,7 +94,7 @@ PYTHONPATH=src python3 -m apm evaluate \
   --methods dense,apm --splits development
 ```
 
-Reported fields include state accuracy, gold-content retrieval, stale-selection rate, string-rule response pass rate, selected tokens, and model usage when enabled. String-rule response checks are not LLM-judge scores. The generated 80-scenario file is pipeline-development data and still requires manual validation before being used as a final research test set.
+Reported fields include state accuracy, gold-content retrieval, stale-selection rate, string-rule response pass rate, selected tokens, and model usage when enabled. The 80-scenario structured check verifies required status/subject/scope/source records without penalizing additional valid extracted facts. Response rubrics include reviewed synonyms such as `in detail` and `briefly`; unrelated clarification or conflict responses are rejected for scoped-preference cases. String-rule response checks are not LLM-judge scores. The generated 80-scenario file is pipeline-development data and still requires manual validation before being used as a final research test set.
 
 ## Model-backed experiments
 

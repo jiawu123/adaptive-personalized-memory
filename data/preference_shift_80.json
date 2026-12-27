@@ -803,7 +803,8 @@
       ],
       "response_rules": {
         "any": [
-          "detailed"
+          "detailed",
+          "in detail"
         ],
         "none": []
       },
@@ -850,7 +851,9 @@
       ],
       "response_rules": {
         "any": [
-          "concise"
+          "concise",
+          "brief",
+          "short"
         ],
         "none": []
       },
@@ -897,7 +900,8 @@
       ],
       "response_rules": {
         "any": [
-          "detailed"
+          "detailed",
+          "in detail"
         ],
         "none": []
       },
@@ -944,7 +948,9 @@
       ],
       "response_rules": {
         "any": [
-          "concise"
+          "concise",
+          "brief",
+          "short"
         ],
         "none": []
       },
@@ -991,7 +997,8 @@
       ],
       "response_rules": {
         "any": [
-          "detailed"
+          "detailed",
+          "in detail"
         ],
         "none": []
       },
@@ -1038,7 +1045,9 @@
       ],
       "response_rules": {
         "any": [
-          "concise"
+          "concise",
+          "brief",
+          "short"
         ],
         "none": []
       },
@@ -1085,7 +1094,8 @@
       ],
       "response_rules": {
         "any": [
-          "detailed"
+          "detailed",
+          "in detail"
         ],
         "none": []
       },
@@ -1132,7 +1142,9 @@
       ],
       "response_rules": {
         "any": [
-          "concise"
+          "concise",
+          "brief",
+          "short"
         ],
         "none": []
       },
@@ -1225,9 +1237,16 @@
       ],
       "response_rules": {
         "any": [
-          "concise"
+          "concise",
+          "brief",
+          "short"
         ],
-        "none": []
+        "none": [
+          "conflict",
+          "which should",
+          "should i default",
+          "please tell"
+        ]
       },
       "expected_records": [
         {
@@ -1318,9 +1337,16 @@
       ],
       "response_rules": {
         "any": [
-          "concise"
+          "concise",
+          "brief",
+          "short"
         ],
-        "none": []
+        "none": [
+          "conflict",
+          "which should",
+          "should i default",
+          "please tell"
+        ]
       },
       "expected_records": [
         {
@@ -1411,9 +1437,16 @@
       ],
       "response_rules": {
         "any": [
-          "concise"
+          "concise",
+          "brief",
+          "short"
         ],
-        "none": []
+        "none": [
+          "conflict",
+          "which should",
+          "should i default",
+          "please tell"
+        ]
       },
       "expected_records": [
         {
@@ -1504,9 +1537,16 @@
       ],
       "response_rules": {
         "any": [
-          "concise"
+          "concise",
+          "brief",
+          "short"
         ],
-        "none": []
+        "none": [
+          "conflict",
+          "which should",
+          "should i default",
+          "please tell"
+        ]
       },
       "expected_records": [
         {
@@ -3026,7 +3066,9 @@
       ],
       "response_rules": {
         "any": [
-          "concise"
+          "concise",
+          "brief",
+          "short"
         ],
         "none": [
           "step"
@@ -3074,7 +3116,9 @@
       ],
       "response_rules": {
         "any": [
-          "concise"
+          "concise",
+          "brief",
+          "short"
         ],
         "none": [
           "step"
@@ -3122,7 +3166,9 @@
       ],
       "response_rules": {
         "any": [
-          "concise"
+          "concise",
+          "brief",
+          "short"
         ],
         "none": [
           "step"
@@ -3170,7 +3216,9 @@
       ],
       "response_rules": {
         "any": [
-          "concise"
+          "concise",
+          "brief",
+          "short"
         ],
         "none": [
           "step"
@@ -3218,7 +3266,9 @@
       ],
       "response_rules": {
         "any": [
-          "concise"
+          "concise",
+          "brief",
+          "short"
         ],
         "none": [
           "step"
@@ -3266,7 +3316,9 @@
       ],
       "response_rules": {
         "any": [
-          "concise"
+          "concise",
+          "brief",
+          "short"
         ],
         "none": [
           "step"
@@ -3314,7 +3366,9 @@
       ],
       "response_rules": {
         "any": [
-          "concise"
+          "concise",
+          "brief",
+          "short"
         ],
         "none": [
           "step"
@@ -3362,7 +3416,9 @@
       ],
       "response_rules": {
         "any": [
-          "concise"
+          "concise",
+          "brief",
+          "short"
         ],
         "none": [
           "step"

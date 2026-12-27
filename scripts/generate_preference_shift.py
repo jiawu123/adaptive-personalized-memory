@@ -88,9 +88,10 @@ def build_scenarios() -> List[Dict[str, object]]:
         second = "I prefer detailed answers now." if concise_first else "I prefer short answers now."
         active = "detailed" if concise_first else "concise"
         old = "concise" if concise_first else "detailed"
+        response = ["detailed", "in detail"] if concise_first else ["concise", "brief", "short"]
         scenarios.append(revision(
             "style_revision", "development", index, first, second, active, old,
-            "How should you answer my questions?", [active],
+            "How should you answer my questions?", response,
         ))
 
     courses = ["CSCI5120", "CSCI5735", "CSCI5728", "CSCI5707"]
@@ -108,11 +109,14 @@ def build_scenarios() -> List[Dict[str, object]]:
             ]
             expected = ["detailed", "concise"]
             gold = ["concise"]
-            response = ["concise"]
+            response = ["concise", "brief", "short"]
+        rejected_clarifications = [] if index % 2 == 0 else [
+            "conflict", "which should", "should i default", "please tell"
+        ]
         scenarios.append(scenario(
             f"scoped_refinement-{index}", "development", turns,
             "How should you explain this course topic?", expected, [], 2, gold, response,
-            scope=f"course:{course.lower()}",
+            scope=f"course:{course.lower()}", response_none=rejected_clarifications,
         ))
 
     duplicates = [
@@ -165,7 +169,8 @@ def build_scenarios() -> List[Dict[str, object]]:
             f"unrelated_scope-{index}", "test",
             [turn("I prefer short answers.", 1), turn(f"For {old_course}, explain each step.", 2)],
             "How should you answer in this course?", ["concise", "step-by-step"], [], 2,
-            ["concise"], ["concise"], scope=f"course:{new_course.lower()}", response_none=["step"],
+            ["concise"], ["concise", "brief", "short"],
+            scope=f"course:{new_course.lower()}", response_none=["step"],
         ))
 
     stable = [

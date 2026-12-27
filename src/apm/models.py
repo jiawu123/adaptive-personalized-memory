@@ -28,6 +28,7 @@ def normalize_subject(value: object) -> str:
         "current_location": "location",
         "food_preference": "food_taste",
         "taste_preference": "food_taste",
+        "food": "food_taste",
     }
     return aliases.get(subject, subject)
 
