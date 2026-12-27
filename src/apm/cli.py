@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 from typing import Dict, Optional
@@ -216,8 +217,16 @@ def main() -> None:
 
 
 def add_model_arguments(parser: argparse.ArgumentParser, memory: bool = False) -> None:
-    parser.add_argument("--model", help="OpenAI-compatible chat model")
-    parser.add_argument("--base-url", default="https://api.openai.com/v1")
+    parser.add_argument(
+        "--model",
+        default=os.environ.get("OPENAI_MODEL"),
+        help="OpenAI-compatible chat model (or OPENAI_MODEL)",
+    )
+    parser.add_argument(
+        "--base-url",
+        default=os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"),
+        help="Provider endpoint (or OPENAI_BASE_URL)",
+    )
     parser.add_argument("--cache", help="SQLite path for identical-request response caching")
     if memory:
         parser.add_argument(

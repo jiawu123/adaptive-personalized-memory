@@ -5,11 +5,16 @@ import json
 import os
 import sqlite3
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Dict, List, Optional, Union
 
 from .models import Memory
+
+
+class LLMRequestError(RuntimeError):
+    pass
 
 
 class OpenAICompatibleClient:
@@ -75,8 +80,30 @@ class OpenAICompatibleClient:
             },
             method="POST",
         )
-        with urllib.request.urlopen(request, timeout=self.timeout) as response:
-            payload = json.loads(response.read().decode("utf-8"))
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as error:
+            provider_message = self._provider_error(error)
+            message = (
+                f"{operation} request failed: HTTP {error.code} {error.reason} "
+                f"at {self.base_url}."
+            )
+            if error.code == 401:
+                message += (
+                    " Authentication failed. Check that OPENAI_API_KEY is valid for "
+                    "the provider selected by --base-url or OPENAI_BASE_URL."
+                )
+            elif error.code == 403:
+                message += " Access was denied. Check provider permissions and model access."
+            if provider_message:
+                message += f" Provider message: {provider_message}"
+            raise LLMRequestError(message) from error
+        except urllib.error.URLError as error:
+            raise LLMRequestError(
+                f"{operation} request could not reach {self.base_url}: {error.reason}. "
+                "Check the endpoint and network connection."
+            ) from error
         latency = time.perf_counter() - started
         usage = payload.get("usage", {})
         content = payload["choices"][0]["message"]["content"]
@@ -119,6 +146,20 @@ class OpenAICompatibleClient:
             "total_latency_seconds": total_latency,
             "call_log": self.calls,
         }
+
+    def _provider_error(self, error: urllib.error.HTTPError) -> str:
+        try:
+            payload = json.loads(error.read(4096).decode("utf-8"))
+            detail = payload.get("error", payload)
+            message = detail.get("message") if isinstance(detail, dict) else str(detail)
+        except (ValueError, UnicodeDecodeError, AttributeError):
+            return ""
+        if not message:
+            return ""
+        rendered = str(message)[:500]
+        if self.api_key:
+            rendered = rendered.replace(self.api_key, "[REDACTED]")
+        return rendered
 
     def _cache_key(
         self,
