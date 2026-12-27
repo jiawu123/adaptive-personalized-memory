@@ -66,7 +66,9 @@ export OPENAI_MODEL="kimi-k3.1-pro"
 
 Kimi K3 and K3.1 models use a fixed temperature. The client omits the temperature field for these model names, as required by the Kimi API compatibility documentation.
 
-A `401 Unauthorized` response means that the provider rejected authentication. Check the key and endpoint together. A `403` response concerns permissions or model access. Provider error messages are included in new diagnostics without printing the API key.
+A `401 Unauthorized` response means that the provider rejected authentication. Check the key and endpoint together. A `403` response concerns permissions or model access. Provider error messages are included in diagnostics without printing the API key.
+
+Interrupted responses, connection failures, timeouts, and malformed HTTP JSON responses are retried twice by default. Each request has a 180-second timeout. Adjust them with `--timeout 300 --retries 3` when needed. Successful requests are reused when `--cache` points to the same SQLite file. Evaluation logs include attempts and network retry counts.
 
 Example with a model-backed write path:
 
