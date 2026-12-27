@@ -1,6 +1,6 @@
 {
   "split": "validation",
-  "data_sha256": "de40ad378bf6f3d34fca1522bf3abb274c3fd207b53e29c9a15ff183e64413b1",
+  "data_sha256": "e359b68d8b9edeb563e5ce837bae24b84aa9ec3c89b0468f130d80ceae3ea7fb",
   "selected_version": 0,
   "selected_config": {
     "candidate_depth": 20,

@@ -10,7 +10,7 @@
         "subject": "diet",
         "scope": "global",
         "source_turn_id": "t8",
-        "memory_id": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
+        "memory_id": "mem-f8237b4fad4071cf17502606",
         "created_at": 1700000000.0,
         "valid_from": 1700000000.0,
         "valid_to": null,
@@ -25,7 +25,7 @@
     },
     {
       "relation": "CONTRADICTS",
-      "target_id": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
+      "target_id": "mem-f8237b4fad4071cf17502606",
       "memory": {
         "user_id": "demo-user",
         "content": "User is pescatarian.",
@@ -33,7 +33,7 @@
         "subject": "diet",
         "scope": "global",
         "source_turn_id": "t36",
-        "memory_id": "2878032f-7e9d-4344-8411-b9a5a290fe33",
+        "memory_id": "mem-48644ce86967c6e6e73a1794",
         "created_at": 1700000060.0,
         "valid_from": 1700000060.0,
         "valid_to": null,
@@ -42,7 +42,7 @@
         "importance": 0.9,
         "confidence": 1.0,
         "utility": 0.0,
-        "supersedes": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
+        "supersedes": "mem-f8237b4fad4071cf17502606",
         "superseded_by": null
       }
     },
@@ -56,7 +56,7 @@
         "subject": "answer_style",
         "scope": "global",
         "source_turn_id": "t50",
-        "memory_id": "eb45c9d7-923b-4134-9524-de6711bc826d",
+        "memory_id": "mem-4e98183f425a05d96012f0dc",
         "created_at": 1700000180.0,
         "valid_from": 1700000180.0,
         "valid_to": null,
@@ -71,7 +71,7 @@
     },
     {
       "relation": "REFINES",
-      "target_id": "eb45c9d7-923b-4134-9524-de6711bc826d",
+      "target_id": "mem-4e98183f425a05d96012f0dc",
       "memory": {
         "user_id": "demo-user",
         "content": "For CSCI5120, the user prefers step-by-step explanations.",
@@ -79,7 +79,7 @@
         "subject": "answer_style",
         "scope": "course:csci5120",
         "source_turn_id": "t51",
-        "memory_id": "aee53fb8-df96-4f1b-98ed-87daacdbd0ff",
+        "memory_id": "mem-e8b64497daebb1e870c8f038",
         "created_at": 1700000240.0,
         "valid_from": 1700000240.0,
         "valid_to": null,
@@ -107,7 +107,7 @@
             "subject": "diet",
             "scope": "global",
             "source_turn_id": "t36",
-            "memory_id": "2878032f-7e9d-4344-8411-b9a5a290fe33",
+            "memory_id": "mem-48644ce86967c6e6e73a1794",
             "created_at": 1700000060.0,
             "valid_from": 1700000060.0,
             "valid_to": null,
@@ -116,7 +116,7 @@
             "importance": 0.9,
             "confidence": 1.0,
             "utility": 0.0,
-            "supersedes": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
+            "supersedes": "mem-f8237b4fad4071cf17502606",
             "superseded_by": null
           },
           "score": 1.0381389248179371,
@@ -145,7 +145,7 @@
             "subject": "diet",
             "scope": "global",
             "source_turn_id": "t8",
-            "memory_id": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
+            "memory_id": "mem-f8237b4fad4071cf17502606",
             "created_at": 1700000000.0,
             "valid_from": 1700000000.0,
             "valid_to": 1700000060.0,
@@ -155,7 +155,7 @@
             "confidence": 1.0,
             "utility": 0.0,
             "supersedes": null,
-            "superseded_by": "2878032f-7e9d-4344-8411-b9a5a290fe33"
+            "superseded_by": "mem-48644ce86967c6e6e73a1794"
           },
           "score": 0.29814239699997197,
           "components": {
@@ -176,7 +176,7 @@
             "subject": "diet",
             "scope": "global",
             "source_turn_id": "t36",
-            "memory_id": "2878032f-7e9d-4344-8411-b9a5a290fe33",
+            "memory_id": "mem-48644ce86967c6e6e73a1794",
             "created_at": 1700000060.0,
             "valid_from": 1700000060.0,
             "valid_to": null,
@@ -185,7 +185,7 @@
             "importance": 0.9,
             "confidence": 1.0,
             "utility": 0.0,
-            "supersedes": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
+            "supersedes": "mem-f8237b4fad4071cf17502606",
             "superseded_by": null
           },
           "score": 0.29814239699997197,
@@ -215,7 +215,7 @@
           "subject": "answer_style",
           "scope": "course:csci5120",
           "source_turn_id": "t51",
-          "memory_id": "aee53fb8-df96-4f1b-98ed-87daacdbd0ff",
+          "memory_id": "mem-e8b64497daebb1e870c8f038",
           "created_at": 1700000240.0,
           "valid_from": 1700000240.0,
           "valid_to": null,
@@ -246,7 +246,7 @@
           "subject": "answer_style",
           "scope": "global",
           "source_turn_id": "t50",
-          "memory_id": "eb45c9d7-923b-4134-9524-de6711bc826d",
+          "memory_id": "mem-4e98183f425a05d96012f0dc",
           "created_at": 1700000180.0,
           "valid_from": 1700000180.0,
           "valid_to": null,
@@ -277,7 +277,7 @@
           "subject": "diet",
           "scope": "global",
           "source_turn_id": "t36",
-          "memory_id": "2878032f-7e9d-4344-8411-b9a5a290fe33",
+          "memory_id": "mem-48644ce86967c6e6e73a1794",
           "created_at": 1700000060.0,
           "valid_from": 1700000060.0,
           "valid_to": null,
@@ -286,7 +286,7 @@
           "importance": 0.9,
           "confidence": 1.0,
           "utility": 0.0,
-          "supersedes": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
+          "supersedes": "mem-f8237b4fad4071cf17502606",
           "superseded_by": null
         },
         "score": 0.5899861117540954,
@@ -310,7 +310,7 @@
       "subject": "diet",
       "scope": "global",
       "source_turn_id": "t8",
-      "memory_id": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
+      "memory_id": "mem-f8237b4fad4071cf17502606",
       "created_at": 1700000000.0,
       "valid_from": 1700000000.0,
       "valid_to": 1700000060.0,
@@ -320,7 +320,7 @@
       "confidence": 1.0,
       "utility": 0.0,
       "supersedes": null,
-      "superseded_by": "2878032f-7e9d-4344-8411-b9a5a290fe33"
+      "superseded_by": "mem-48644ce86967c6e6e73a1794"
     },
     {
       "user_id": "demo-user",
@@ -329,7 +329,7 @@
       "subject": "diet",
       "scope": "global",
       "source_turn_id": "t36",
-      "memory_id": "2878032f-7e9d-4344-8411-b9a5a290fe33",
+      "memory_id": "mem-48644ce86967c6e6e73a1794",
       "created_at": 1700000060.0,
       "valid_from": 1700000060.0,
       "valid_to": null,
@@ -338,7 +338,7 @@
       "importance": 0.9,
       "confidence": 1.0,
       "utility": 0.0,
-      "supersedes": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
+      "supersedes": "mem-f8237b4fad4071cf17502606",
       "superseded_by": null
     },
     {
@@ -348,7 +348,7 @@
       "subject": "answer_style",
       "scope": "global",
       "source_turn_id": "t50",
-      "memory_id": "eb45c9d7-923b-4134-9524-de6711bc826d",
+      "memory_id": "mem-4e98183f425a05d96012f0dc",
       "created_at": 1700000180.0,
       "valid_from": 1700000180.0,
       "valid_to": null,
@@ -367,7 +367,7 @@
       "subject": "answer_style",
       "scope": "course:csci5120",
       "source_turn_id": "t51",
-      "memory_id": "aee53fb8-df96-4f1b-98ed-87daacdbd0ff",
+      "memory_id": "mem-e8b64497daebb1e870c8f038",
       "created_at": 1700000240.0,
       "valid_from": 1700000240.0,
       "valid_to": null,
@@ -383,30 +383,30 @@
   "events": [
     {
       "event_type": "INSERT",
-      "memory_id": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
+      "memory_id": "mem-f8237b4fad4071cf17502606",
       "related_memory_id": null,
-      "created_at": 1798382051.4909089,
+      "created_at": 1798384622.513988,
       "payload": {}
     },
     {
       "event_type": "SUPERSEDE",
-      "memory_id": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
-      "related_memory_id": "2878032f-7e9d-4344-8411-b9a5a290fe33",
-      "created_at": 1798382051.4912,
+      "memory_id": "mem-f8237b4fad4071cf17502606",
+      "related_memory_id": "mem-48644ce86967c6e6e73a1794",
+      "created_at": 1798384622.514305,
       "payload": {}
     },
     {
       "event_type": "INSERT",
-      "memory_id": "eb45c9d7-923b-4134-9524-de6711bc826d",
+      "memory_id": "mem-4e98183f425a05d96012f0dc",
       "related_memory_id": null,
-      "created_at": 1798382051.4917781,
+      "created_at": 1798384622.514848,
       "payload": {}
     },
     {
       "event_type": "INSERT",
-      "memory_id": "aee53fb8-df96-4f1b-98ed-87daacdbd0ff",
+      "memory_id": "mem-e8b64497daebb1e870c8f038",
       "related_memory_id": null,
-      "created_at": 1798382051.491955,
+      "created_at": 1798384622.5150778,
       "payload": {}
     }
   ]

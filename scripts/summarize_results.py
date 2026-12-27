@@ -56,7 +56,7 @@ def main():
         "",
         "These are deterministic structural and string-rule results on synthetic PreferenceShift data. They verify the implemented memory pipeline; they are not LLM-judge scores, public-benchmark results, or evidence of superiority over commercial memory systems.",
         "",
-        f'Dataset SHA-256: `{all_data["data_sha256"]}`  ',
+        f'Dataset SHA-256: `{all_data["data_sha256"]}`',
         "Splits: 32 development, 16 validation, and 32 test scenarios.",
         "",
         "## All 80 scenarios",

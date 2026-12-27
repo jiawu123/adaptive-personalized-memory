@@ -128,7 +128,7 @@ Run from the repository root:
 scripts/reproduce_offline.sh
 ```
 
-The script regenerates the demo, 20- and 80-scenario evaluations, ablations, validation-only policy selection, frozen-test evaluation, and result summaries. The dataset SHA-256 is `de40ad378bf6f3d34fca1522bf3abb274c3fd207b53e29c9a15ff183e64413b1`. Event timestamps in the demo output can vary; reported evaluation metrics are deterministic.
+The script regenerates the demo, 20- and 80-scenario evaluations, ablations, validation-only policy selection, frozen-test evaluation, and result summaries. The dataset SHA-256 is `e359b68d8b9edeb563e5ce837bae24b84aa9ec3c89b0468f130d80ceae3ea7fb`. Event timestamps in the demo output can vary; reported evaluation metrics are deterministic.
 
 ## 9. Individual Contribution
 
