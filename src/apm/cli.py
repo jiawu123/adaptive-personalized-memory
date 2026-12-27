@@ -31,6 +31,7 @@ def create_client(args: argparse.Namespace) -> Optional[OpenAICompatibleClient]:
         cache_path=getattr(args, "cache", None),
         timeout=getattr(args, "timeout", 180.0),
         max_retries=getattr(args, "retries", 2),
+        requests_per_minute=getattr(args, "rpm", 0.0),
     )
 
 
@@ -235,7 +236,13 @@ def add_model_arguments(parser: argparse.ArgumentParser, memory: bool = False) -
         "--retries",
         type=int,
         default=2,
-        help="Retries for interrupted connections and malformed responses",
+        help="Retries for interrupted connections, malformed responses, and rate limits",
+    )
+    parser.add_argument(
+        "--rpm",
+        type=float,
+        default=0.0,
+        help="Maximum requests per minute; 0 disables client-side throttling",
     )
     if memory:
         parser.add_argument(

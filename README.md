@@ -68,7 +68,9 @@ Kimi K3 and K3.1 models use a fixed temperature. The client omits the temperatur
 
 A `401 Unauthorized` response means that the provider rejected authentication. Check the key and endpoint together. A `403` response concerns permissions or model access. Provider error messages are included in diagnostics without printing the API key.
 
-Interrupted responses, connection failures, timeouts, and malformed HTTP JSON responses are retried twice by default. Each request has a 180-second timeout. Adjust them with `--timeout 300 --retries 3` when needed. Successful requests are reused when `--cache` points to the same SQLite file. Evaluation logs include attempts and network retry counts.
+Interrupted responses, connection failures, timeouts, and malformed HTTP JSON responses are retried twice by default. Each request has a 180-second timeout. Adjust them with `--timeout 300 --retries 3` when needed. Successful requests are reused when `--cache` points to the same SQLite file. Evaluation logs include attempts and request retry counts.
+
+For provider RPM limits, set `--rpm` below the account limit. For example, an account limited to 3 requests per minute can use `--rpm 2 --retries 5`. Rate-limit responses respect numeric `Retry-After` headers and otherwise use capped exponential backoff. Billing errors such as insufficient balance fail immediately instead of retrying.
 
 Example with a model-backed write path:
 

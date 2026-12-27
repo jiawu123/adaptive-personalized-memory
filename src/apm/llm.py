@@ -28,6 +28,8 @@ class OpenAICompatibleClient:
         cache_path: Optional[Union[str, Path]] = None,
         max_retries: int = 2,
         retry_backoff: float = 1.0,
+        requests_per_minute: float = 0.0,
+        rate_limit_backoff: float = 20.0,
     ):
         self.model = model
         self.api_key = (
@@ -39,6 +41,9 @@ class OpenAICompatibleClient:
         self.timeout = timeout
         self.max_retries = max(0, max_retries)
         self.retry_backoff = max(0.0, retry_backoff)
+        self.rate_limit_backoff = max(0.0, rate_limit_backoff)
+        self.min_request_interval = 60.0 / requests_per_minute if requests_per_minute > 0 else 0.0
+        self.last_request_at: Optional[float] = None
         self.cache_path = str(cache_path) if cache_path else None
         self.calls: List[Dict[str, object]] = []
         if not self.api_key:
@@ -95,12 +100,18 @@ class OpenAICompatibleClient:
             method="POST",
         )
         for attempt in range(self.max_retries + 1):
+            self._wait_for_request_slot()
             try:
                 with urllib.request.urlopen(request, timeout=self.timeout) as response:
                     payload = json.loads(response.read().decode("utf-8"))
                 break
             except urllib.error.HTTPError as error:
                 provider_message = self._provider_error(error)
+                billing_error = "insufficient balance" in provider_message.lower()
+                if error.code == 429 and not billing_error and attempt < self.max_retries:
+                    delay = self._rate_limit_delay(error, attempt)
+                    time.sleep(delay)
+                    continue
                 message = (
                     f"{operation} request failed: HTTP {error.code} {error.reason} "
                     f"at {self.base_url}."
@@ -112,6 +123,11 @@ class OpenAICompatibleClient:
                     )
                 elif error.code == 403:
                     message += " Access was denied. Check provider permissions and model access."
+                elif error.code == 429 and not billing_error:
+                    message += (
+                        " The provider rate limit was reached. Lower --rpm below your account "
+                        "limit or increase --retries for automatic backoff."
+                    )
                 if provider_message:
                     message += f" Provider message: {provider_message}"
                 raise LLMRequestError(message) from error
@@ -170,13 +186,31 @@ class OpenAICompatibleClient:
             "calls": len(self.calls),
             "api_calls": len(self.calls) - cache_hits,
             "cache_hits": cache_hits,
-            "network_retries": retries,
+            "request_retries": retries,
             "prompt_tokens": prompt_tokens,
             "completion_tokens": completion_tokens,
             "total_tokens": prompt_tokens + completion_tokens,
             "total_latency_seconds": total_latency,
             "call_log": self.calls,
         }
+
+    def _wait_for_request_slot(self) -> None:
+        if self.last_request_at is not None and self.min_request_interval:
+            elapsed = time.perf_counter() - self.last_request_at
+            remaining = self.min_request_interval - elapsed
+            if remaining > 0:
+                time.sleep(remaining)
+        self.last_request_at = time.perf_counter()
+
+    def _rate_limit_delay(self, error: urllib.error.HTTPError, attempt: int) -> float:
+        retry_after = error.headers.get("Retry-After")
+        if retry_after:
+            try:
+                return min(120.0, max(0.0, float(retry_after)))
+            except ValueError:
+                pass
+        exponential = self.rate_limit_backoff * (2 ** attempt)
+        return min(120.0, max(self.rate_limit_backoff, exponential))
 
     def _provider_error(self, error: urllib.error.HTTPError) -> str:
         try:
