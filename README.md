@@ -65,6 +65,7 @@ The reproduction script runs the demo, both PreferenceShift datasets, four ablat
 - [TA demonstration guide](docs/DEMO_GUIDE.md)
 - [Submission guide](docs/SUBMISSION.md)
 - [Final presentation](materials/CSCI5120_Group16_Final_Presentation.pptx)
+- [Presentation PDF](materials/CSCI5120_Group16_Final_Presentation.pdf)
 - [Google Slides](https://docs.google.com/presentation/d/1a5pTOx4QCdMIZqwuw67qRyKOL8parKTq3f9gzPT08gE/edit?usp=sharing)
 - [Presentation notes](materials/PRESENTATION_NOTES.md)
 

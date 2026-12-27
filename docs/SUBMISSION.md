@@ -6,7 +6,9 @@
 ## Links
 
 - GitHub: https://github.com/jiawu123/adaptive-personalized-memory
-- Google Slides: GOOGLE_SLIDES_URL
+- Google Slides: https://docs.google.com/presentation/d/1a5pTOx4QCdMIZqwuw67qRyKOL8parKTq3f9gzPT08gE/edit?usp=sharing
+
+Google Slides access: **Anyone with the link — Viewer**, verified with an unauthenticated request.
 
 ## Included materials
 
@@ -16,6 +18,7 @@
 - Raw result JSON files and `results/summary.md`.
 - Final project report at `docs/FINAL_REPORT.md`.
 - Editable slide deck at `materials/CSCI5120_Group16_Final_Presentation.pptx`.
+- Twelve-page PDF export at `materials/CSCI5120_Group16_Final_Presentation.pdf`.
 - Presentation notes and architecture/result figures under `materials/`.
 - TA demonstration steps at `docs/DEMO_GUIDE.md`.
 - Setup, CLI, model-backed experiments, and external-dataset instructions in `README.md`.
@@ -33,7 +36,7 @@ Please find attached the Phase 2 project materials for Group 16 (Jia WU, 1155270
 Project: Adaptive Personalized Memory for Long-Horizon LLM Agents
 
 GitHub: https://github.com/jiawu123/adaptive-personalized-memory
-Google Slides: GOOGLE_SLIDES_URL
+Google Slides: https://docs.google.com/presentation/d/1a5pTOx4QCdMIZqwuw67qRyKOL8parKTq3f9gzPT08gE/edit?usp=sharing
 
 The ZIP includes all source code, synthetic data, configurations, raw offline results, the final report, presentation materials, and a README with exact reproduction commands. Run `scripts/reproduce_offline.sh` from the repository root to reproduce the submitted tables.
 
