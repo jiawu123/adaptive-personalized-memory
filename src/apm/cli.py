@@ -47,6 +47,7 @@ def create_client(args: argparse.Namespace) -> Optional[OpenAICompatibleClient]:
         timeout=getattr(args, "timeout", 180.0),
         max_retries=getattr(args, "retries", 2),
         requests_per_minute=getattr(args, "rpm", 0.0),
+        cache_only=getattr(args, "cache_only", False),
     )
 
 
@@ -351,6 +352,11 @@ def add_model_arguments(parser: argparse.ArgumentParser, memory: bool = False) -
         help="Provider endpoint (or OPENAI_BASE_URL)",
     )
     parser.add_argument("--cache", help="SQLite path for identical-request response caching")
+    parser.add_argument(
+        "--cache-only",
+        action="store_true",
+        help="Reuse cached responses without API credentials or network requests",
+    )
     parser.add_argument("--timeout", type=float, default=180.0, help="Request timeout in seconds")
     parser.add_argument(
         "--retries",

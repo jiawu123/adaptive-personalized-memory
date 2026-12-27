@@ -54,14 +54,15 @@ def run_structural_evaluation(
         )
         user_id = f"scenario-{index}"
         base_time = float(scenario.get("base_time", 1700000000))
+        updates = []
         for turn_index, turn in enumerate(scenario["turns"]):
-            system.observe(
+            updates.extend(system.observe(
                 user_id=user_id,
                 text=turn["text"],
                 source_turn_id=turn.get("turn_id", f"t{turn_index}"),
                 timestamp=base_time + turn_index * 60,
                 scope_hint=turn.get("scope"),
-            )
+            ))
         memories = store.list(user_id)
         state_correct = _state_correct(scenario, memories)
         state_checks += int(state_correct)
@@ -69,6 +70,8 @@ def run_structural_evaluation(
             "scenario_id": scenario["scenario_id"],
             "split": scenario.get("split", "development"),
             "state_correct": state_correct,
+            "updates": [item.to_dict() for item in updates],
+            "memory_store": [item.to_dict() for item in memories],
         }
         for method in methods:
             result = system.answer(
@@ -102,6 +105,9 @@ def run_structural_evaluation(
                     {
                         "memory_id": item.memory_id,
                         "content": item.content,
+                        "subject": item.subject,
+                        "scope": item.scope,
+                        "source_turn_id": item.source_turn_id,
                         "status": item.status.value,
                     }
                     for item in selected
@@ -139,6 +145,19 @@ def run_structural_evaluation(
 
 def _state_correct(scenario: Dict[str, object], memories: List[Memory]) -> bool:
     active = [item for item in memories if item.status == MemoryStatus.ACTIVE]
+    expected_records = scenario.get("expected_records")
+    if expected_records:
+        records_match = all(
+            any(
+                memory.status.value == expected["status"]
+                and memory.subject == expected["subject"]
+                and memory.scope == expected["scope"]
+                and memory.source_turn_id == expected["source_turn_id"]
+                for memory in memories
+            )
+            for expected in expected_records
+        )
+        return records_match and len(active) == scenario.get("active_count", len(active))
     superseded = [item for item in memories if item.status == MemoryStatus.SUPERSEDED]
     return (
         _contains_all(active, scenario.get("expected_active", []))

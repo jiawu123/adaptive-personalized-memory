@@ -6,7 +6,7 @@ import time
 from typing import List, Optional
 
 from .llm import OpenAICompatibleClient
-from .models import MemoryCandidate, MemoryType
+from .models import MemoryCandidate, MemoryType, normalize_scope, normalize_subject
 
 
 class RuleBasedWriter:
@@ -120,8 +120,8 @@ class RuleBasedWriter:
             user_id=user_id,
             content=content,
             memory_type=MemoryType.PREFERENCE if subject != "location" else MemoryType.PROFILE,
-            subject=subject,
-            scope=scope,
+            subject=normalize_subject(subject),
+            scope=normalize_scope(scope),
             source_turn_id=source_turn_id,
             timestamp=timestamp,
             importance=importance,
@@ -182,11 +182,17 @@ class LLMWriter:
             if not isinstance(item, dict):
                 raise ValueError("Each memory candidate must be an object")
             content = str(item.get("content", "")).strip()
-            subject = str(item.get("subject", "")).strip().lower().replace(" ", "_")
+            raw_subject = str(item.get("subject", "")).strip().lower().replace(" ", "_")
+            raw_scope = str(scope_hint or item.get("scope") or "global").strip().lower()
+            subject = normalize_subject(raw_subject)
             if not content or not subject:
                 raise ValueError("Memory candidates require content and subject")
             correction = self._boolean(item.get("explicit_correction", False))
-            scope = scope_hint or str(item.get("scope") or "global").strip().lower()
+            correction = correction or bool(re.search(
+                r"\b(now|currently|instead|started|moved|switched|changed|actually|anymore)\b",
+                text.lower(),
+            ))
+            scope = normalize_scope(raw_scope)
             results.append(MemoryCandidate(
                 user_id=user_id,
                 content=content,
@@ -198,6 +204,8 @@ class LLMWriter:
                 importance=self._unit_interval(item.get("importance", 0.5)),
                 confidence=self._unit_interval(item.get("confidence", 1.0)),
                 explicit_correction=correction,
+                raw_subject=raw_subject,
+                raw_scope=raw_scope,
             ))
         return results
 

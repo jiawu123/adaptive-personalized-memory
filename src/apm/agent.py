@@ -10,6 +10,7 @@ from .models import (
     PolicyConfig,
     Relation,
     UpdateResult,
+    normalize_scope,
 )
 from .retriever import BudgetedRetriever
 from .store import SQLiteMemoryStore
@@ -132,6 +133,7 @@ class APMSystem:
     ) -> AnswerResult:
         if mode not in ("apm", "dense", "recency", "none"):
             raise ValueError(f"Unknown mode: {mode}")
+        scope = normalize_scope(scope)
         selected = []
         if mode != "none":
             memories = (

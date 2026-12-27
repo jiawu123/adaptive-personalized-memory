@@ -30,6 +30,7 @@ class OpenAICompatibleClient:
         retry_backoff: float = 1.0,
         requests_per_minute: float = 0.0,
         rate_limit_backoff: float = 20.0,
+        cache_only: bool = False,
     ):
         self.model = model
         self.api_key = (
@@ -45,8 +46,11 @@ class OpenAICompatibleClient:
         self.min_request_interval = 60.0 / requests_per_minute if requests_per_minute > 0 else 0.0
         self.last_request_at: Optional[float] = None
         self.cache_path = str(cache_path) if cache_path else None
+        self.cache_only = cache_only
         self.calls: List[Dict[str, object]] = []
-        if not self.api_key:
+        if self.cache_only and not self.cache_path:
+            raise ValueError("cache_only requires cache_path")
+        if not self.api_key and not self.cache_only:
             raise ValueError("Set OPENAI_API_KEY or MOONSHOT_API_KEY, or pass api_key explicitly")
         if self.cache_path:
             Path(self.cache_path).expanduser().resolve().parent.mkdir(parents=True, exist_ok=True)
@@ -87,6 +91,11 @@ class OpenAICompatibleClient:
                 "attempts": 0,
             })
             return cached
+        if self.cache_only:
+            raise LLMRequestError(
+                f"{operation} response is not present in the local cache. "
+                "No network request was sent in cache-only mode."
+            )
         request = urllib.request.Request(
             f"{self.base_url}/chat/completions",
             data=json.dumps(request_body).encode("utf-8"),

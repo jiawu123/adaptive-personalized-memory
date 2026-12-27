@@ -180,7 +180,61 @@ def build_scenarios() -> List[Dict[str, object]]:
             f"stable_preference-{index}", "test", [turn(text, 1)], query,
             [active], [], 1, [active], response,
         ))
+    for item in scenarios:
+        item["expected_records"] = expected_records(item)
     return scenarios
+
+
+def expected_record(status: str, subject: str, scope: str, source: str) -> Dict[str, str]:
+    return {
+        "status": status,
+        "subject": subject,
+        "scope": scope,
+        "source_turn_id": source,
+    }
+
+
+def expected_records(item: Dict[str, object]) -> List[Dict[str, str]]:
+    template = item["template"]
+    revision_subjects = {
+        "diet_revision": "diet",
+        "location_revision": "location",
+        "style_revision": "answer_style",
+        "beverage_revision": "beverage",
+        "seat_revision": "seat",
+    }
+    if template in revision_subjects:
+        subject = revision_subjects[template]
+        return [
+            expected_record("superseded", subject, "global", "t1"),
+            expected_record("active", subject, "global", "t2"),
+        ]
+    if template == "repeated_then_correction":
+        return [
+            expected_record("superseded", "diet", "global", "t1"),
+            expected_record("active", "diet", "global", "t3"),
+        ]
+    if template == "scoped_refinement":
+        return [
+            expected_record("active", "answer_style", "global", "t1"),
+            expected_record("active", "answer_style", item["scope"], "t2"),
+        ]
+    if template == "unrelated_scope":
+        course_text = item["turns"][1]["text"]
+        course = course_text.split()[1].rstrip(",")
+        return [
+            expected_record("active", "answer_style", "global", "t1"),
+            expected_record("active", "answer_style", f"course:{course.lower()}", "t2"),
+        ]
+    if template == "duplicate_confirmation":
+        subjects = ["diet", "location", "beverage", "seat"]
+        subject = subjects[int(item["scenario_id"].rsplit("-", 1)[1]) % 4]
+        return [expected_record("active", subject, "global", "t1")]
+    if template == "stable_preference":
+        subjects = ["food_taste", "diet", "beverage", "seat"]
+        subject = subjects[int(item["scenario_id"].rsplit("-", 1)[1]) % 4]
+        return [expected_record("active", subject, "global", "t1")]
+    raise ValueError(f"Unknown template: {template}")
 
 
 def main() -> None:

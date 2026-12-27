@@ -81,8 +81,8 @@ class LLMRelationClassifier:
                 "content": json.dumps({
                     "candidate": {
                         "content": candidate.content,
-                        "subject": candidate.subject,
-                        "scope": candidate.scope,
+                        "subject": candidate.raw_subject or candidate.subject,
+                        "scope": candidate.raw_scope or candidate.scope,
                         "explicit_correction": candidate.explicit_correction,
                     },
                     "neighbors": [
@@ -115,6 +115,14 @@ class LLMRelationClassifier:
             and target.scope != candidate.scope
         ):
             relation = Relation.REFINES
+        if candidate.explicit_correction and relation != Relation.DUPLICATE:
+            same_slot = [
+                memory for memory in neighbors
+                if memory.subject == candidate.subject and memory.scope == candidate.scope
+            ]
+            if same_slot:
+                relation = Relation.CONTRADICTS
+                target_id = same_slot[-1].memory_id
         return UpdateDecision(
             relation=relation,
             target_id=target_id,

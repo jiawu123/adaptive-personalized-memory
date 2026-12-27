@@ -1,10 +1,45 @@
 from __future__ import annotations
 
+import hashlib
+import re
 import time
 import uuid
 from dataclasses import asdict, dataclass, field
 from enum import Enum
 from typing import Any, Dict, List, Optional
+
+
+def normalize_subject(value: object) -> str:
+    subject = str(value).strip().lower().replace("-", "_").replace(" ", "_")
+    aliases = {
+        "answer_length": "answer_style",
+        "response_style": "answer_style",
+        "response_length": "answer_style",
+        "answer_style_preference": "answer_style",
+        "course_answer_style": "answer_style",
+        "dietary_preference": "diet",
+        "diet_preference": "diet",
+        "dietary_habit": "diet",
+        "beverage_preference": "beverage",
+        "drink_preference": "beverage",
+        "seat_preference": "seat",
+        "seating_preference": "seat",
+        "residence": "location",
+        "current_location": "location",
+        "food_preference": "food_taste",
+        "taste_preference": "food_taste",
+    }
+    return aliases.get(subject, subject)
+
+
+def normalize_scope(value: object) -> str:
+    scope = str(value or "global").strip().lower().replace("_", " ")
+    if scope in ("", "global", "general", "default", "none"):
+        return "global"
+    course = re.search(r"\b([a-z]{2,8})\s*[-:]?\s*(\d{3,4})\b", scope)
+    if course:
+        return f"course:{course.group(1)}{course.group(2)}"
+    return re.sub(r"\s+", " ", scope)
 
 
 class MemoryType(str, Enum):
@@ -39,6 +74,8 @@ class MemoryCandidate:
     importance: float = 0.5
     confidence: float = 1.0
     explicit_correction: bool = False
+    raw_subject: Optional[str] = None
+    raw_scope: Optional[str] = None
 
 
 @dataclass
@@ -64,7 +101,16 @@ class Memory:
 
     @classmethod
     def from_candidate(cls, candidate: MemoryCandidate, embedding: List[float]) -> "Memory":
+        identity = "\x1f".join((
+            candidate.user_id,
+            candidate.source_turn_id,
+            candidate.subject,
+            candidate.scope,
+            candidate.content,
+        ))
+        memory_id = "mem-" + hashlib.sha256(identity.encode("utf-8")).hexdigest()[:24]
         return cls(
+            memory_id=memory_id,
             user_id=candidate.user_id,
             content=candidate.content,
             memory_type=candidate.memory_type,

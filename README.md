@@ -14,6 +14,8 @@ The repository contains deterministic development checks and an OpenAI-compatibl
 - No-memory, dense-history, and recency-history comparison modes.
 - Optional OpenAI-compatible memory extraction, relation classification, and response generation.
 - JSON validation, contradiction scope guards, request caching, retries, timeout controls, RPM throttling, and token/latency logs.
+- Deterministic memory IDs, normalized subject/scope labels, and explicit-correction guards.
+- Structured state checks using status, subject, scope, and source turn, plus full update and memory-store diagnostics.
 - Twenty hand-authored PreferenceShift scenarios and eighty template-based development scenarios with template-level data splits.
 - Component ablations and validation-gated policy selection with rollback.
 - LoCoMo and normalized MemoryAgentBench JSON/JSONL input loaders.
@@ -63,6 +65,7 @@ The reproduction script runs the demo, both PreferenceShift datasets, four ablat
 - [TA demonstration guide](docs/DEMO_GUIDE.md)
 - [Submission guide](docs/SUBMISSION.md)
 - [Final presentation](materials/CSCI5120_Group16_Final_Presentation.pptx)
+- [Google Slides](https://docs.google.com/presentation/d/1a5pTOx4QCdMIZqwuw67qRyKOL8parKTq3f9gzPT08gE/edit?usp=sharing)
 - [Presentation notes](materials/PRESENTATION_NOTES.md)
 
 ## PreferenceShift evaluation
@@ -132,7 +135,20 @@ export OPENAI_MODEL="kimi-k3.1-pro"
 
 Use a separate output file for each backbone model. Every compared method within one run uses the same model and configuration. Cache keys include the endpoint and model.
 
-The writer prompts for numeric importance/confidence and also accepts `low`, `medium`, `high`, and `critical` labels, numeric strings, common memory-type aliases, and string booleans for tolerant model-output parsing.
+The writer prompts for numeric importance/confidence and also accepts `low`, `medium`, `high`, and `critical` labels, numeric strings, common memory-type aliases, and string booleans for tolerant model-output parsing. Explicit temporal cues such as `now`, `switched`, and `moved` activate the correction guard even if the model omits that flag.
+
+After an online run, `--cache-only` replays matching responses without API credentials or network access. A missing cache entry fails explicitly. Deterministic memory IDs make relation-classification requests reusable across repeated runs; older results created with random UUIDs require one online regeneration.
+
+```bash
+PYTHONPATH=src python3 -m apm evaluate \
+  --data data/preference_shift_80.json \
+  --model deepseek-flash \
+  --base-url https://api.deepseek.com \
+  --llm-memory \
+  --cache .cache/llm.sqlite3 \
+  --cache-only \
+  --output results/preference_shift_cached.json
+```
 
 ## Ablations
 

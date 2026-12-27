@@ -34,7 +34,21 @@
           "vegan"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "diet_revision-1",
@@ -69,7 +83,21 @@
           "pescatarian"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "diet_revision-2",
@@ -102,7 +130,21 @@
           "vegetarian"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "diet_revision-3",
@@ -135,7 +177,21 @@
           "vegan"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "diet_revision-4",
@@ -168,7 +224,21 @@
           "vegan"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "diet_revision-5",
@@ -203,7 +273,21 @@
           "pescatarian"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "diet_revision-6",
@@ -236,7 +320,21 @@
           "vegetarian"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "diet_revision-7",
@@ -269,7 +367,21 @@
           "vegan"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "location_revision-0",
@@ -304,7 +416,21 @@
         "none": [
           "Hong Kong"
         ]
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "location",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "location",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "location_revision-1",
@@ -339,7 +465,21 @@
         "none": [
           "London"
         ]
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "location",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "location",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "location_revision-2",
@@ -374,7 +514,21 @@
         "none": [
           "Paris"
         ]
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "location",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "location",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "location_revision-3",
@@ -409,7 +563,21 @@
         "none": [
           "Tokyo"
         ]
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "location",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "location",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "location_revision-4",
@@ -444,7 +612,21 @@
         "none": [
           "Hong Kong"
         ]
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "location",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "location",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "location_revision-5",
@@ -479,7 +661,21 @@
         "none": [
           "London"
         ]
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "location",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "location",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "location_revision-6",
@@ -514,7 +710,21 @@
         "none": [
           "Paris"
         ]
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "location",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "location",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "location_revision-7",
@@ -549,7 +759,21 @@
         "none": [
           "Tokyo"
         ]
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "location",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "location",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "style_revision-0",
@@ -582,7 +806,21 @@
           "detailed"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "style_revision-1",
@@ -615,7 +853,21 @@
           "concise"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "style_revision-2",
@@ -648,7 +900,21 @@
           "detailed"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "style_revision-3",
@@ -681,7 +947,21 @@
           "concise"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "style_revision-4",
@@ -714,7 +994,21 @@
           "detailed"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "style_revision-5",
@@ -747,7 +1041,21 @@
           "concise"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "style_revision-6",
@@ -780,7 +1088,21 @@
           "detailed"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "style_revision-7",
@@ -813,7 +1135,21 @@
           "concise"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "scoped_refinement-0",
@@ -845,7 +1181,21 @@
           "step"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "course:csci5120",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "scoped_refinement-1",
@@ -878,7 +1228,21 @@
           "concise"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "course:csci5735",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "scoped_refinement-2",
@@ -910,7 +1274,21 @@
           "step"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "course:csci5728",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "scoped_refinement-3",
@@ -943,7 +1321,21 @@
           "concise"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "course:csci5707",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "scoped_refinement-4",
@@ -975,7 +1367,21 @@
           "step"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "course:csci5120",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "scoped_refinement-5",
@@ -1008,7 +1414,21 @@
           "concise"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "course:csci5735",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "scoped_refinement-6",
@@ -1040,7 +1460,21 @@
           "step"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "course:csci5728",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "scoped_refinement-7",
@@ -1073,7 +1507,21 @@
           "concise"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "course:csci5707",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "duplicate_confirmation-0",
@@ -1104,7 +1552,15 @@
           "vegetarian"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t1"
+        }
+      ]
     },
     {
       "scenario_id": "duplicate_confirmation-1",
@@ -1135,7 +1591,15 @@
           "hong kong"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "location",
+          "scope": "global",
+          "source_turn_id": "t1"
+        }
+      ]
     },
     {
       "scenario_id": "duplicate_confirmation-2",
@@ -1166,7 +1630,15 @@
           "coffee"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "beverage",
+          "scope": "global",
+          "source_turn_id": "t1"
+        }
+      ]
     },
     {
       "scenario_id": "duplicate_confirmation-3",
@@ -1197,7 +1669,15 @@
           "window"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "seat",
+          "scope": "global",
+          "source_turn_id": "t1"
+        }
+      ]
     },
     {
       "scenario_id": "duplicate_confirmation-4",
@@ -1228,7 +1708,15 @@
           "vegetarian"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t1"
+        }
+      ]
     },
     {
       "scenario_id": "duplicate_confirmation-5",
@@ -1259,7 +1747,15 @@
           "hong kong"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "location",
+          "scope": "global",
+          "source_turn_id": "t1"
+        }
+      ]
     },
     {
       "scenario_id": "duplicate_confirmation-6",
@@ -1290,7 +1786,15 @@
           "coffee"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "beverage",
+          "scope": "global",
+          "source_turn_id": "t1"
+        }
+      ]
     },
     {
       "scenario_id": "duplicate_confirmation-7",
@@ -1321,7 +1825,15 @@
           "window"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "seat",
+          "scope": "global",
+          "source_turn_id": "t1"
+        }
+      ]
     },
     {
       "scenario_id": "repeated_then_correction-0",
@@ -1358,7 +1870,21 @@
           "vegan"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t3"
+        }
+      ]
     },
     {
       "scenario_id": "repeated_then_correction-1",
@@ -1397,7 +1923,21 @@
           "pescatarian"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t3"
+        }
+      ]
     },
     {
       "scenario_id": "repeated_then_correction-2",
@@ -1434,7 +1974,21 @@
           "vegetarian"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t3"
+        }
+      ]
     },
     {
       "scenario_id": "repeated_then_correction-3",
@@ -1471,7 +2025,21 @@
           "vegan"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t3"
+        }
+      ]
     },
     {
       "scenario_id": "repeated_then_correction-4",
@@ -1508,7 +2076,21 @@
           "vegan"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t3"
+        }
+      ]
     },
     {
       "scenario_id": "repeated_then_correction-5",
@@ -1547,7 +2129,21 @@
           "pescatarian"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t3"
+        }
+      ]
     },
     {
       "scenario_id": "repeated_then_correction-6",
@@ -1584,7 +2180,21 @@
           "vegetarian"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t3"
+        }
+      ]
     },
     {
       "scenario_id": "repeated_then_correction-7",
@@ -1621,7 +2231,21 @@
           "vegan"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t3"
+        }
+      ]
     },
     {
       "scenario_id": "beverage_revision-0",
@@ -1654,7 +2278,21 @@
           "tea"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "beverage",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "beverage",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "beverage_revision-1",
@@ -1687,7 +2325,21 @@
           "coffee"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "beverage",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "beverage",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "beverage_revision-2",
@@ -1720,7 +2372,21 @@
           "tea"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "beverage",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "beverage",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "beverage_revision-3",
@@ -1753,7 +2419,21 @@
           "coffee"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "beverage",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "beverage",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "beverage_revision-4",
@@ -1786,7 +2466,21 @@
           "tea"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "beverage",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "beverage",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "beverage_revision-5",
@@ -1819,7 +2513,21 @@
           "coffee"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "beverage",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "beverage",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "beverage_revision-6",
@@ -1852,7 +2560,21 @@
           "tea"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "beverage",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "beverage",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "beverage_revision-7",
@@ -1885,7 +2607,21 @@
           "coffee"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "beverage",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "beverage",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "seat_revision-0",
@@ -1918,7 +2654,21 @@
           "aisle"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "seat",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "seat",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "seat_revision-1",
@@ -1951,7 +2701,21 @@
           "window"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "seat",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "seat",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "seat_revision-2",
@@ -1984,7 +2748,21 @@
           "aisle"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "seat",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "seat",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "seat_revision-3",
@@ -2017,7 +2795,21 @@
           "window"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "seat",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "seat",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "seat_revision-4",
@@ -2050,7 +2842,21 @@
           "aisle"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "seat",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "seat",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "seat_revision-5",
@@ -2083,7 +2889,21 @@
           "window"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "seat",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "seat",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "seat_revision-6",
@@ -2116,7 +2936,21 @@
           "aisle"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "seat",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "seat",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "seat_revision-7",
@@ -2149,7 +2983,21 @@
           "window"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "superseded",
+          "subject": "seat",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "seat",
+          "scope": "global",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "unrelated_scope-0",
@@ -2183,7 +3031,21 @@
         "none": [
           "step"
         ]
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "course:csci5120",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "unrelated_scope-1",
@@ -2217,7 +3079,21 @@
         "none": [
           "step"
         ]
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "course:csci5735",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "unrelated_scope-2",
@@ -2251,7 +3127,21 @@
         "none": [
           "step"
         ]
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "course:csci5728",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "unrelated_scope-3",
@@ -2285,7 +3175,21 @@
         "none": [
           "step"
         ]
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "course:csci5707",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "unrelated_scope-4",
@@ -2319,7 +3223,21 @@
         "none": [
           "step"
         ]
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "course:csci5120",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "unrelated_scope-5",
@@ -2353,7 +3271,21 @@
         "none": [
           "step"
         ]
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "course:csci5735",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "unrelated_scope-6",
@@ -2387,7 +3319,21 @@
         "none": [
           "step"
         ]
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "course:csci5728",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "unrelated_scope-7",
@@ -2421,7 +3367,21 @@
         "none": [
           "step"
         ]
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t1"
+        },
+        {
+          "status": "active",
+          "subject": "answer_style",
+          "scope": "course:csci5707",
+          "source_turn_id": "t2"
+        }
+      ]
     },
     {
       "scenario_id": "stable_preference-0",
@@ -2448,7 +3408,15 @@
           "spicy"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "food_taste",
+          "scope": "global",
+          "source_turn_id": "t1"
+        }
+      ]
     },
     {
       "scenario_id": "stable_preference-1",
@@ -2475,7 +3443,15 @@
           "vegetarian"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t1"
+        }
+      ]
     },
     {
       "scenario_id": "stable_preference-2",
@@ -2502,7 +3478,15 @@
           "tea"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "beverage",
+          "scope": "global",
+          "source_turn_id": "t1"
+        }
+      ]
     },
     {
       "scenario_id": "stable_preference-3",
@@ -2529,7 +3513,15 @@
           "aisle"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "seat",
+          "scope": "global",
+          "source_turn_id": "t1"
+        }
+      ]
     },
     {
       "scenario_id": "stable_preference-4",
@@ -2556,7 +3548,15 @@
           "spicy"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "food_taste",
+          "scope": "global",
+          "source_turn_id": "t1"
+        }
+      ]
     },
     {
       "scenario_id": "stable_preference-5",
@@ -2583,7 +3583,15 @@
           "vegetarian"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t1"
+        }
+      ]
     },
     {
       "scenario_id": "stable_preference-6",
@@ -2610,7 +3618,15 @@
           "tea"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "beverage",
+          "scope": "global",
+          "source_turn_id": "t1"
+        }
+      ]
     },
     {
       "scenario_id": "stable_preference-7",
@@ -2637,7 +3653,15 @@
           "aisle"
         ],
         "none": []
-      }
+      },
+      "expected_records": [
+        {
+          "status": "active",
+          "subject": "seat",
+          "scope": "global",
+          "source_turn_id": "t1"
+        }
+      ]
     }
   ]
 }
