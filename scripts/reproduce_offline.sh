@@ -24,3 +24,9 @@ python3 -m apm tune \
   --candidates configs/policy_candidates.json \
   --output results/policy_tuning_offline.json \
   --policy-output results/tuned_policy_offline.json
+python3 -m apm evaluate \
+  --data data/preference_shift_80.json \
+  --config results/tuned_policy_offline.json \
+  --splits test \
+  --output results/preference_shift_80_test_offline.json
+python3 scripts/summarize_results.py

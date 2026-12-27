@@ -1,0 +1,413 @@
+{
+  "updates": [
+    {
+      "relation": "NEW",
+      "target_id": null,
+      "memory": {
+        "user_id": "demo-user",
+        "content": "User is vegetarian.",
+        "memory_type": "preference",
+        "subject": "diet",
+        "scope": "global",
+        "source_turn_id": "t8",
+        "memory_id": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
+        "created_at": 1700000000.0,
+        "valid_from": 1700000000.0,
+        "valid_to": null,
+        "last_confirmed": 1700000000.0,
+        "status": "active",
+        "importance": 0.9,
+        "confidence": 1.0,
+        "utility": 0.0,
+        "supersedes": null,
+        "superseded_by": null
+      }
+    },
+    {
+      "relation": "CONTRADICTS",
+      "target_id": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
+      "memory": {
+        "user_id": "demo-user",
+        "content": "User is pescatarian.",
+        "memory_type": "preference",
+        "subject": "diet",
+        "scope": "global",
+        "source_turn_id": "t36",
+        "memory_id": "2878032f-7e9d-4344-8411-b9a5a290fe33",
+        "created_at": 1700000060.0,
+        "valid_from": 1700000060.0,
+        "valid_to": null,
+        "last_confirmed": 1700000060.0,
+        "status": "active",
+        "importance": 0.9,
+        "confidence": 1.0,
+        "utility": 0.0,
+        "supersedes": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
+        "superseded_by": null
+      }
+    },
+    {
+      "relation": "NEW",
+      "target_id": null,
+      "memory": {
+        "user_id": "demo-user",
+        "content": "User prefers concise answers.",
+        "memory_type": "preference",
+        "subject": "answer_style",
+        "scope": "global",
+        "source_turn_id": "t50",
+        "memory_id": "eb45c9d7-923b-4134-9524-de6711bc826d",
+        "created_at": 1700000180.0,
+        "valid_from": 1700000180.0,
+        "valid_to": null,
+        "last_confirmed": 1700000180.0,
+        "status": "active",
+        "importance": 0.7,
+        "confidence": 1.0,
+        "utility": 0.0,
+        "supersedes": null,
+        "superseded_by": null
+      }
+    },
+    {
+      "relation": "REFINES",
+      "target_id": "eb45c9d7-923b-4134-9524-de6711bc826d",
+      "memory": {
+        "user_id": "demo-user",
+        "content": "For CSCI5120, the user prefers step-by-step explanations.",
+        "memory_type": "preference",
+        "subject": "answer_style",
+        "scope": "course:csci5120",
+        "source_turn_id": "t51",
+        "memory_id": "aee53fb8-df96-4f1b-98ed-87daacdbd0ff",
+        "created_at": 1700000240.0,
+        "valid_from": 1700000240.0,
+        "valid_to": null,
+        "last_confirmed": 1700000240.0,
+        "status": "active",
+        "importance": 0.8,
+        "confidence": 1.0,
+        "utility": 0.0,
+        "supersedes": null,
+        "superseded_by": null
+      }
+    }
+  ],
+  "diet_case": {
+    "apm": {
+      "text": "How about a grilled-salmon restaurant?",
+      "query": "Recommend a place for dinner tonight.",
+      "mode": "apm",
+      "selected": [
+        {
+          "memory": {
+            "user_id": "demo-user",
+            "content": "User is pescatarian.",
+            "memory_type": "preference",
+            "subject": "diet",
+            "scope": "global",
+            "source_turn_id": "t36",
+            "memory_id": "2878032f-7e9d-4344-8411-b9a5a290fe33",
+            "created_at": 1700000060.0,
+            "valid_from": 1700000060.0,
+            "valid_to": null,
+            "last_confirmed": 1700000060.0,
+            "status": "active",
+            "importance": 0.9,
+            "confidence": 1.0,
+            "utility": 0.0,
+            "supersedes": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
+            "superseded_by": null
+          },
+          "score": 1.0381389248179371,
+          "components": {
+            "similarity": 0.29814239699997197,
+            "recency": 0.9999768521197682,
+            "importance": 0.9,
+            "utility": 0.0,
+            "type_match": 1.0,
+            "scope_match": 1.0
+          },
+          "token_count": 4
+        }
+      ]
+    },
+    "dense": {
+      "text": "How about a grilled-salmon restaurant?",
+      "query": "Recommend a place for dinner tonight.",
+      "mode": "dense",
+      "selected": [
+        {
+          "memory": {
+            "user_id": "demo-user",
+            "content": "User is vegetarian.",
+            "memory_type": "preference",
+            "subject": "diet",
+            "scope": "global",
+            "source_turn_id": "t8",
+            "memory_id": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
+            "created_at": 1700000000.0,
+            "valid_from": 1700000000.0,
+            "valid_to": 1700000060.0,
+            "last_confirmed": 1700000000.0,
+            "status": "superseded",
+            "importance": 0.9,
+            "confidence": 1.0,
+            "utility": 0.0,
+            "supersedes": null,
+            "superseded_by": "2878032f-7e9d-4344-8411-b9a5a290fe33"
+          },
+          "score": 0.29814239699997197,
+          "components": {
+            "similarity": 0.29814239699997197,
+            "recency": 0.9999537047753607,
+            "importance": 0.9,
+            "utility": 0.0,
+            "type_match": 1.0,
+            "scope_match": 1.0
+          },
+          "token_count": 4
+        },
+        {
+          "memory": {
+            "user_id": "demo-user",
+            "content": "User is pescatarian.",
+            "memory_type": "preference",
+            "subject": "diet",
+            "scope": "global",
+            "source_turn_id": "t36",
+            "memory_id": "2878032f-7e9d-4344-8411-b9a5a290fe33",
+            "created_at": 1700000060.0,
+            "valid_from": 1700000060.0,
+            "valid_to": null,
+            "last_confirmed": 1700000060.0,
+            "status": "active",
+            "importance": 0.9,
+            "confidence": 1.0,
+            "utility": 0.0,
+            "supersedes": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
+            "superseded_by": null
+          },
+          "score": 0.29814239699997197,
+          "components": {
+            "similarity": 0.29814239699997197,
+            "recency": 0.9999768521197682,
+            "importance": 0.9,
+            "utility": 0.0,
+            "type_match": 1.0,
+            "scope_match": 1.0
+          },
+          "token_count": 4
+        }
+      ]
+    }
+  },
+  "scoped_case": {
+    "text": "For this course, I will explain each step.",
+    "query": "How should you explain memory retrieval?",
+    "mode": "apm",
+    "selected": [
+      {
+        "memory": {
+          "user_id": "demo-user",
+          "content": "For CSCI5120, the user prefers step-by-step explanations.",
+          "memory_type": "preference",
+          "subject": "answer_style",
+          "scope": "course:csci5120",
+          "source_turn_id": "t51",
+          "memory_id": "aee53fb8-df96-4f1b-98ed-87daacdbd0ff",
+          "created_at": 1700000240.0,
+          "valid_from": 1700000240.0,
+          "valid_to": null,
+          "last_confirmed": 1700000240.0,
+          "status": "active",
+          "importance": 0.8,
+          "confidence": 1.0,
+          "utility": 0.0,
+          "supersedes": null,
+          "superseded_by": null
+        },
+        "score": 0.7299965278179652,
+        "components": {
+          "similarity": 0.0,
+          "recency": 0.9999768521197682,
+          "importance": 0.8,
+          "utility": 0.0,
+          "type_match": 1.0,
+          "scope_match": 1.0
+        },
+        "token_count": 13
+      },
+      {
+        "memory": {
+          "user_id": "demo-user",
+          "content": "User prefers concise answers.",
+          "memory_type": "preference",
+          "subject": "answer_style",
+          "scope": "global",
+          "source_turn_id": "t50",
+          "memory_id": "eb45c9d7-923b-4134-9524-de6711bc826d",
+          "created_at": 1700000180.0,
+          "valid_from": 1700000180.0,
+          "valid_to": null,
+          "last_confirmed": 1700000180.0,
+          "status": "active",
+          "importance": 0.7,
+          "confidence": 1.0,
+          "utility": 0.0,
+          "supersedes": null,
+          "superseded_by": null
+        },
+        "score": 0.7143306230137106,
+        "components": {
+          "similarity": 0.1443375672974065,
+          "recency": 0.9999537047753607,
+          "importance": 0.7,
+          "utility": 0.0,
+          "type_match": 1.0,
+          "scope_match": 0.5
+        },
+        "token_count": 5
+      },
+      {
+        "memory": {
+          "user_id": "demo-user",
+          "content": "User is pescatarian.",
+          "memory_type": "preference",
+          "subject": "diet",
+          "scope": "global",
+          "source_turn_id": "t36",
+          "memory_id": "2878032f-7e9d-4344-8411-b9a5a290fe33",
+          "created_at": 1700000060.0,
+          "valid_from": 1700000060.0,
+          "valid_to": null,
+          "last_confirmed": 1700000060.0,
+          "status": "active",
+          "importance": 0.9,
+          "confidence": 1.0,
+          "utility": 0.0,
+          "supersedes": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
+          "superseded_by": null
+        },
+        "score": 0.5899861117540954,
+        "components": {
+          "similarity": 0.0,
+          "recency": 0.9999074116939692,
+          "importance": 0.9,
+          "utility": 0.0,
+          "type_match": 1.0,
+          "scope_match": 0.5
+        },
+        "token_count": 4
+      }
+    ]
+  },
+  "memory_store": [
+    {
+      "user_id": "demo-user",
+      "content": "User is vegetarian.",
+      "memory_type": "preference",
+      "subject": "diet",
+      "scope": "global",
+      "source_turn_id": "t8",
+      "memory_id": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
+      "created_at": 1700000000.0,
+      "valid_from": 1700000000.0,
+      "valid_to": 1700000060.0,
+      "last_confirmed": 1700000000.0,
+      "status": "superseded",
+      "importance": 0.9,
+      "confidence": 1.0,
+      "utility": 0.0,
+      "supersedes": null,
+      "superseded_by": "2878032f-7e9d-4344-8411-b9a5a290fe33"
+    },
+    {
+      "user_id": "demo-user",
+      "content": "User is pescatarian.",
+      "memory_type": "preference",
+      "subject": "diet",
+      "scope": "global",
+      "source_turn_id": "t36",
+      "memory_id": "2878032f-7e9d-4344-8411-b9a5a290fe33",
+      "created_at": 1700000060.0,
+      "valid_from": 1700000060.0,
+      "valid_to": null,
+      "last_confirmed": 1700000060.0,
+      "status": "active",
+      "importance": 0.9,
+      "confidence": 1.0,
+      "utility": 0.0,
+      "supersedes": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
+      "superseded_by": null
+    },
+    {
+      "user_id": "demo-user",
+      "content": "User prefers concise answers.",
+      "memory_type": "preference",
+      "subject": "answer_style",
+      "scope": "global",
+      "source_turn_id": "t50",
+      "memory_id": "eb45c9d7-923b-4134-9524-de6711bc826d",
+      "created_at": 1700000180.0,
+      "valid_from": 1700000180.0,
+      "valid_to": null,
+      "last_confirmed": 1700000180.0,
+      "status": "active",
+      "importance": 0.7,
+      "confidence": 1.0,
+      "utility": 0.0,
+      "supersedes": null,
+      "superseded_by": null
+    },
+    {
+      "user_id": "demo-user",
+      "content": "For CSCI5120, the user prefers step-by-step explanations.",
+      "memory_type": "preference",
+      "subject": "answer_style",
+      "scope": "course:csci5120",
+      "source_turn_id": "t51",
+      "memory_id": "aee53fb8-df96-4f1b-98ed-87daacdbd0ff",
+      "created_at": 1700000240.0,
+      "valid_from": 1700000240.0,
+      "valid_to": null,
+      "last_confirmed": 1700000240.0,
+      "status": "active",
+      "importance": 0.8,
+      "confidence": 1.0,
+      "utility": 0.0,
+      "supersedes": null,
+      "superseded_by": null
+    }
+  ],
+  "events": [
+    {
+      "event_type": "INSERT",
+      "memory_id": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
+      "related_memory_id": null,
+      "created_at": 1798382051.4909089,
+      "payload": {}
+    },
+    {
+      "event_type": "SUPERSEDE",
+      "memory_id": "cfabdfcd-8607-4db9-a297-d2bce376c5dd",
+      "related_memory_id": "2878032f-7e9d-4344-8411-b9a5a290fe33",
+      "created_at": 1798382051.4912,
+      "payload": {}
+    },
+    {
+      "event_type": "INSERT",
+      "memory_id": "eb45c9d7-923b-4134-9524-de6711bc826d",
+      "related_memory_id": null,
+      "created_at": 1798382051.4917781,
+      "payload": {}
+    },
+    {
+      "event_type": "INSERT",
+      "memory_id": "aee53fb8-df96-4f1b-98ed-87daacdbd0ff",
+      "related_memory_id": null,
+      "created_at": 1798382051.491955,
+      "payload": {}
+    }
+  ]
+}

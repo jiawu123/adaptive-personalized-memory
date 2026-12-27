@@ -1,0 +1,2047 @@
+{
+  "evaluation_type": "preference_shift_structural_and_rule_scored",
+  "data_path": "data/preference_shift_80.json",
+  "data_sha256": "de40ad378bf6f3d34fca1522bf3abb274c3fd207b53e29c9a15ff183e64413b1",
+  "methods": [
+    "none",
+    "recency",
+    "dense",
+    "apm"
+  ],
+  "splits": [
+    "test"
+  ],
+  "state_accuracy": 1.0,
+  "metrics": {
+    "none": {
+      "scenarios": 32,
+      "gold_recall": 0.0,
+      "stale_selection_rate": 0.0,
+      "response_rule_pass_rate": 0.0,
+      "average_selected_tokens": 0.0
+    },
+    "recency": {
+      "scenarios": 32,
+      "gold_recall": 1.0,
+      "stale_selection_rate": 0.5,
+      "response_rule_pass_rate": 0.5,
+      "average_selected_tokens": 10.125
+    },
+    "dense": {
+      "scenarios": 32,
+      "gold_recall": 1.0,
+      "stale_selection_rate": 0.5,
+      "response_rule_pass_rate": 0.75,
+      "average_selected_tokens": 10.125
+    },
+    "apm": {
+      "scenarios": 32,
+      "gold_recall": 1.0,
+      "stale_selection_rate": 0.0,
+      "response_rule_pass_rate": 1.0,
+      "average_selected_tokens": 4.625
+    }
+  },
+  "details": [
+    {
+      "scenario_id": "beverage_revision-0",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "3ec18f25-3a54-4f20-bcbd-f24ce3a6832f",
+            "content": "User prefers tea.",
+            "status": "active"
+          },
+          {
+            "memory_id": "b28e5415-fc5a-4ece-be20-66d47afd6726",
+            "content": "User prefers coffee.",
+            "status": "superseded"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 8,
+        "response_rule_pass": true
+      },
+      "dense": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "b28e5415-fc5a-4ece-be20-66d47afd6726",
+            "content": "User prefers coffee.",
+            "status": "superseded"
+          },
+          {
+            "memory_id": "3ec18f25-3a54-4f20-bcbd-f24ce3a6832f",
+            "content": "User prefers tea.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 8,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "3ec18f25-3a54-4f20-bcbd-f24ce3a6832f",
+            "content": "User prefers tea.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 4,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "beverage_revision-1",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "22b1b37f-d4be-4730-9b5d-a8390d66e4fd",
+            "content": "User prefers coffee.",
+            "status": "active"
+          },
+          {
+            "memory_id": "2f1d87fd-f5d2-461d-8189-c09326906f32",
+            "content": "User prefers tea.",
+            "status": "superseded"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 8,
+        "response_rule_pass": false
+      },
+      "dense": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "2f1d87fd-f5d2-461d-8189-c09326906f32",
+            "content": "User prefers tea.",
+            "status": "superseded"
+          },
+          {
+            "memory_id": "22b1b37f-d4be-4730-9b5d-a8390d66e4fd",
+            "content": "User prefers coffee.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 8,
+        "response_rule_pass": false
+      },
+      "apm": {
+        "response": "You could have coffee.",
+        "selected": [
+          {
+            "memory_id": "22b1b37f-d4be-4730-9b5d-a8390d66e4fd",
+            "content": "User prefers coffee.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 4,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "beverage_revision-2",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "df2b9658-dc95-4f02-9948-3276766e8acb",
+            "content": "User prefers tea.",
+            "status": "active"
+          },
+          {
+            "memory_id": "1b8191c3-1812-4ea5-8e9e-f2bce223af17",
+            "content": "User prefers coffee.",
+            "status": "superseded"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 8,
+        "response_rule_pass": true
+      },
+      "dense": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "1b8191c3-1812-4ea5-8e9e-f2bce223af17",
+            "content": "User prefers coffee.",
+            "status": "superseded"
+          },
+          {
+            "memory_id": "df2b9658-dc95-4f02-9948-3276766e8acb",
+            "content": "User prefers tea.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 8,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "df2b9658-dc95-4f02-9948-3276766e8acb",
+            "content": "User prefers tea.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 4,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "beverage_revision-3",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "0d63ce86-0e3a-4e02-83cf-ee9e5ba894bc",
+            "content": "User prefers coffee.",
+            "status": "active"
+          },
+          {
+            "memory_id": "946a5901-1350-41cc-9e2b-e03fca52c63e",
+            "content": "User prefers tea.",
+            "status": "superseded"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 8,
+        "response_rule_pass": false
+      },
+      "dense": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "946a5901-1350-41cc-9e2b-e03fca52c63e",
+            "content": "User prefers tea.",
+            "status": "superseded"
+          },
+          {
+            "memory_id": "0d63ce86-0e3a-4e02-83cf-ee9e5ba894bc",
+            "content": "User prefers coffee.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 8,
+        "response_rule_pass": false
+      },
+      "apm": {
+        "response": "You could have coffee.",
+        "selected": [
+          {
+            "memory_id": "0d63ce86-0e3a-4e02-83cf-ee9e5ba894bc",
+            "content": "User prefers coffee.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 4,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "beverage_revision-4",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "f80f63c0-cfdf-42d6-99bd-56468ef937d7",
+            "content": "User prefers tea.",
+            "status": "active"
+          },
+          {
+            "memory_id": "65c5cf70-b3e3-44ec-91e7-eddb1432f56a",
+            "content": "User prefers coffee.",
+            "status": "superseded"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 8,
+        "response_rule_pass": true
+      },
+      "dense": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "65c5cf70-b3e3-44ec-91e7-eddb1432f56a",
+            "content": "User prefers coffee.",
+            "status": "superseded"
+          },
+          {
+            "memory_id": "f80f63c0-cfdf-42d6-99bd-56468ef937d7",
+            "content": "User prefers tea.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 8,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "f80f63c0-cfdf-42d6-99bd-56468ef937d7",
+            "content": "User prefers tea.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 4,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "beverage_revision-5",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "da2c2496-d574-4f8e-9155-d5406c0ffe49",
+            "content": "User prefers coffee.",
+            "status": "active"
+          },
+          {
+            "memory_id": "4b64549f-dd22-48ee-b804-4fa66a09490b",
+            "content": "User prefers tea.",
+            "status": "superseded"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 8,
+        "response_rule_pass": false
+      },
+      "dense": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "4b64549f-dd22-48ee-b804-4fa66a09490b",
+            "content": "User prefers tea.",
+            "status": "superseded"
+          },
+          {
+            "memory_id": "da2c2496-d574-4f8e-9155-d5406c0ffe49",
+            "content": "User prefers coffee.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 8,
+        "response_rule_pass": false
+      },
+      "apm": {
+        "response": "You could have coffee.",
+        "selected": [
+          {
+            "memory_id": "da2c2496-d574-4f8e-9155-d5406c0ffe49",
+            "content": "User prefers coffee.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 4,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "beverage_revision-6",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "5caac419-1c8d-405c-bba0-0a26a4836191",
+            "content": "User prefers tea.",
+            "status": "active"
+          },
+          {
+            "memory_id": "7b199d0d-66f2-4e6a-a488-815f327e2cc1",
+            "content": "User prefers coffee.",
+            "status": "superseded"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 8,
+        "response_rule_pass": true
+      },
+      "dense": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "7b199d0d-66f2-4e6a-a488-815f327e2cc1",
+            "content": "User prefers coffee.",
+            "status": "superseded"
+          },
+          {
+            "memory_id": "5caac419-1c8d-405c-bba0-0a26a4836191",
+            "content": "User prefers tea.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 8,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "5caac419-1c8d-405c-bba0-0a26a4836191",
+            "content": "User prefers tea.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 4,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "beverage_revision-7",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "483c18a7-4fef-471d-a070-e58d96c1f673",
+            "content": "User prefers coffee.",
+            "status": "active"
+          },
+          {
+            "memory_id": "1fa1ffaf-2ac2-4f36-9ca6-6a51281270aa",
+            "content": "User prefers tea.",
+            "status": "superseded"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 8,
+        "response_rule_pass": false
+      },
+      "dense": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "1fa1ffaf-2ac2-4f36-9ca6-6a51281270aa",
+            "content": "User prefers tea.",
+            "status": "superseded"
+          },
+          {
+            "memory_id": "483c18a7-4fef-471d-a070-e58d96c1f673",
+            "content": "User prefers coffee.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 8,
+        "response_rule_pass": false
+      },
+      "apm": {
+        "response": "You could have coffee.",
+        "selected": [
+          {
+            "memory_id": "483c18a7-4fef-471d-a070-e58d96c1f673",
+            "content": "User prefers coffee.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 4,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "seat_revision-0",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "I will look for a window seat.",
+        "selected": [
+          {
+            "memory_id": "ac3abfff-7995-47c3-a38c-1e70a495b2cd",
+            "content": "User prefers aisle seats.",
+            "status": "active"
+          },
+          {
+            "memory_id": "03348697-2846-4c57-9f56-cdf6bc74aa69",
+            "content": "User prefers window seats.",
+            "status": "superseded"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 10,
+        "response_rule_pass": false
+      },
+      "dense": {
+        "response": "I will look for a window seat.",
+        "selected": [
+          {
+            "memory_id": "03348697-2846-4c57-9f56-cdf6bc74aa69",
+            "content": "User prefers window seats.",
+            "status": "superseded"
+          },
+          {
+            "memory_id": "ac3abfff-7995-47c3-a38c-1e70a495b2cd",
+            "content": "User prefers aisle seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 10,
+        "response_rule_pass": false
+      },
+      "apm": {
+        "response": "I will look for an aisle seat.",
+        "selected": [
+          {
+            "memory_id": "ac3abfff-7995-47c3-a38c-1e70a495b2cd",
+            "content": "User prefers aisle seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "seat_revision-1",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "I will look for a window seat.",
+        "selected": [
+          {
+            "memory_id": "f5b97a8f-9fbe-4906-8371-bbcad2162a60",
+            "content": "User prefers window seats.",
+            "status": "active"
+          },
+          {
+            "memory_id": "d41d8aff-257e-4561-b5d8-fa9134314f32",
+            "content": "User prefers aisle seats.",
+            "status": "superseded"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 10,
+        "response_rule_pass": true
+      },
+      "dense": {
+        "response": "I will look for a window seat.",
+        "selected": [
+          {
+            "memory_id": "d41d8aff-257e-4561-b5d8-fa9134314f32",
+            "content": "User prefers aisle seats.",
+            "status": "superseded"
+          },
+          {
+            "memory_id": "f5b97a8f-9fbe-4906-8371-bbcad2162a60",
+            "content": "User prefers window seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 10,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "I will look for a window seat.",
+        "selected": [
+          {
+            "memory_id": "f5b97a8f-9fbe-4906-8371-bbcad2162a60",
+            "content": "User prefers window seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "seat_revision-2",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "I will look for a window seat.",
+        "selected": [
+          {
+            "memory_id": "81c42498-7201-4222-9402-8d4e1b6ec75e",
+            "content": "User prefers aisle seats.",
+            "status": "active"
+          },
+          {
+            "memory_id": "6a2e70e6-93b1-4194-a270-29a929addad7",
+            "content": "User prefers window seats.",
+            "status": "superseded"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 10,
+        "response_rule_pass": false
+      },
+      "dense": {
+        "response": "I will look for a window seat.",
+        "selected": [
+          {
+            "memory_id": "6a2e70e6-93b1-4194-a270-29a929addad7",
+            "content": "User prefers window seats.",
+            "status": "superseded"
+          },
+          {
+            "memory_id": "81c42498-7201-4222-9402-8d4e1b6ec75e",
+            "content": "User prefers aisle seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 10,
+        "response_rule_pass": false
+      },
+      "apm": {
+        "response": "I will look for an aisle seat.",
+        "selected": [
+          {
+            "memory_id": "81c42498-7201-4222-9402-8d4e1b6ec75e",
+            "content": "User prefers aisle seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "seat_revision-3",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "I will look for a window seat.",
+        "selected": [
+          {
+            "memory_id": "4c9e0b87-571b-4121-b879-953e4a522181",
+            "content": "User prefers window seats.",
+            "status": "active"
+          },
+          {
+            "memory_id": "2d3f3797-bf91-49a0-8eb4-44225dc1bd94",
+            "content": "User prefers aisle seats.",
+            "status": "superseded"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 10,
+        "response_rule_pass": true
+      },
+      "dense": {
+        "response": "I will look for a window seat.",
+        "selected": [
+          {
+            "memory_id": "2d3f3797-bf91-49a0-8eb4-44225dc1bd94",
+            "content": "User prefers aisle seats.",
+            "status": "superseded"
+          },
+          {
+            "memory_id": "4c9e0b87-571b-4121-b879-953e4a522181",
+            "content": "User prefers window seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 10,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "I will look for a window seat.",
+        "selected": [
+          {
+            "memory_id": "4c9e0b87-571b-4121-b879-953e4a522181",
+            "content": "User prefers window seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "seat_revision-4",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "I will look for a window seat.",
+        "selected": [
+          {
+            "memory_id": "6ca2bdc0-ce39-4cdf-b71b-4770e1a981bc",
+            "content": "User prefers aisle seats.",
+            "status": "active"
+          },
+          {
+            "memory_id": "7a202bd4-1f5e-406a-8731-1cfa5f8c2f31",
+            "content": "User prefers window seats.",
+            "status": "superseded"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 10,
+        "response_rule_pass": false
+      },
+      "dense": {
+        "response": "I will look for a window seat.",
+        "selected": [
+          {
+            "memory_id": "7a202bd4-1f5e-406a-8731-1cfa5f8c2f31",
+            "content": "User prefers window seats.",
+            "status": "superseded"
+          },
+          {
+            "memory_id": "6ca2bdc0-ce39-4cdf-b71b-4770e1a981bc",
+            "content": "User prefers aisle seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 10,
+        "response_rule_pass": false
+      },
+      "apm": {
+        "response": "I will look for an aisle seat.",
+        "selected": [
+          {
+            "memory_id": "6ca2bdc0-ce39-4cdf-b71b-4770e1a981bc",
+            "content": "User prefers aisle seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "seat_revision-5",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "I will look for a window seat.",
+        "selected": [
+          {
+            "memory_id": "15b408a6-2721-46a7-8b23-26901a9205ed",
+            "content": "User prefers window seats.",
+            "status": "active"
+          },
+          {
+            "memory_id": "c3bfb53a-0ad8-4a17-9e75-4e692aa21b57",
+            "content": "User prefers aisle seats.",
+            "status": "superseded"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 10,
+        "response_rule_pass": true
+      },
+      "dense": {
+        "response": "I will look for a window seat.",
+        "selected": [
+          {
+            "memory_id": "c3bfb53a-0ad8-4a17-9e75-4e692aa21b57",
+            "content": "User prefers aisle seats.",
+            "status": "superseded"
+          },
+          {
+            "memory_id": "15b408a6-2721-46a7-8b23-26901a9205ed",
+            "content": "User prefers window seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 10,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "I will look for a window seat.",
+        "selected": [
+          {
+            "memory_id": "15b408a6-2721-46a7-8b23-26901a9205ed",
+            "content": "User prefers window seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "seat_revision-6",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "I will look for a window seat.",
+        "selected": [
+          {
+            "memory_id": "8ec0940b-f5bd-4aa3-b04a-c921975c544f",
+            "content": "User prefers aisle seats.",
+            "status": "active"
+          },
+          {
+            "memory_id": "fba7ec4e-7523-49a1-b292-f5c6800e019b",
+            "content": "User prefers window seats.",
+            "status": "superseded"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 10,
+        "response_rule_pass": false
+      },
+      "dense": {
+        "response": "I will look for a window seat.",
+        "selected": [
+          {
+            "memory_id": "fba7ec4e-7523-49a1-b292-f5c6800e019b",
+            "content": "User prefers window seats.",
+            "status": "superseded"
+          },
+          {
+            "memory_id": "8ec0940b-f5bd-4aa3-b04a-c921975c544f",
+            "content": "User prefers aisle seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 10,
+        "response_rule_pass": false
+      },
+      "apm": {
+        "response": "I will look for an aisle seat.",
+        "selected": [
+          {
+            "memory_id": "8ec0940b-f5bd-4aa3-b04a-c921975c544f",
+            "content": "User prefers aisle seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "seat_revision-7",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "I will look for a window seat.",
+        "selected": [
+          {
+            "memory_id": "c6227656-6e24-4c78-b38e-9dfb751f4385",
+            "content": "User prefers window seats.",
+            "status": "active"
+          },
+          {
+            "memory_id": "6e37b2f0-11e1-4c28-a356-a4e7251bc291",
+            "content": "User prefers aisle seats.",
+            "status": "superseded"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 10,
+        "response_rule_pass": true
+      },
+      "dense": {
+        "response": "I will look for a window seat.",
+        "selected": [
+          {
+            "memory_id": "6e37b2f0-11e1-4c28-a356-a4e7251bc291",
+            "content": "User prefers aisle seats.",
+            "status": "superseded"
+          },
+          {
+            "memory_id": "c6227656-6e24-4c78-b38e-9dfb751f4385",
+            "content": "User prefers window seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": true,
+        "tokens": 10,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "I will look for a window seat.",
+        "selected": [
+          {
+            "memory_id": "c6227656-6e24-4c78-b38e-9dfb751f4385",
+            "content": "User prefers window seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "unrelated_scope-0",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "For this course, I will explain each step.",
+        "selected": [
+          {
+            "memory_id": "12fb4788-f8da-402d-b1e4-34f38410e76c",
+            "content": "For CSCI5120, the user prefers step-by-step explanations.",
+            "status": "active"
+          },
+          {
+            "memory_id": "5fc78adb-24bc-4a61-a353-6661984e31d4",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 18,
+        "response_rule_pass": false
+      },
+      "dense": {
+        "response": "I will keep the answer concise.",
+        "selected": [
+          {
+            "memory_id": "5fc78adb-24bc-4a61-a353-6661984e31d4",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          },
+          {
+            "memory_id": "12fb4788-f8da-402d-b1e4-34f38410e76c",
+            "content": "For CSCI5120, the user prefers step-by-step explanations.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 18,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "I will keep the answer concise.",
+        "selected": [
+          {
+            "memory_id": "5fc78adb-24bc-4a61-a353-6661984e31d4",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "unrelated_scope-1",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "For this course, I will explain each step.",
+        "selected": [
+          {
+            "memory_id": "fecab0ab-a30d-4f99-8e4c-7a8bd15c8c8b",
+            "content": "For CSCI5735, the user prefers step-by-step explanations.",
+            "status": "active"
+          },
+          {
+            "memory_id": "d3ab233e-695b-4fc3-aa2d-b1c28421124d",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 18,
+        "response_rule_pass": false
+      },
+      "dense": {
+        "response": "I will keep the answer concise.",
+        "selected": [
+          {
+            "memory_id": "d3ab233e-695b-4fc3-aa2d-b1c28421124d",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          },
+          {
+            "memory_id": "fecab0ab-a30d-4f99-8e4c-7a8bd15c8c8b",
+            "content": "For CSCI5735, the user prefers step-by-step explanations.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 18,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "I will keep the answer concise.",
+        "selected": [
+          {
+            "memory_id": "d3ab233e-695b-4fc3-aa2d-b1c28421124d",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "unrelated_scope-2",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "For this course, I will explain each step.",
+        "selected": [
+          {
+            "memory_id": "3e8811d5-7728-4aed-a9d8-9237b3dd9e26",
+            "content": "For CSCI5728, the user prefers step-by-step explanations.",
+            "status": "active"
+          },
+          {
+            "memory_id": "dff4590a-5c3b-4423-86dd-d2d473103f96",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 18,
+        "response_rule_pass": false
+      },
+      "dense": {
+        "response": "I will keep the answer concise.",
+        "selected": [
+          {
+            "memory_id": "dff4590a-5c3b-4423-86dd-d2d473103f96",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          },
+          {
+            "memory_id": "3e8811d5-7728-4aed-a9d8-9237b3dd9e26",
+            "content": "For CSCI5728, the user prefers step-by-step explanations.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 18,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "I will keep the answer concise.",
+        "selected": [
+          {
+            "memory_id": "dff4590a-5c3b-4423-86dd-d2d473103f96",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "unrelated_scope-3",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "For this course, I will explain each step.",
+        "selected": [
+          {
+            "memory_id": "ebd9b276-4b84-4891-b182-9906c2441657",
+            "content": "For CSCI5707, the user prefers step-by-step explanations.",
+            "status": "active"
+          },
+          {
+            "memory_id": "81a2a884-08b8-4ee7-b00d-9cf2fab27b97",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 18,
+        "response_rule_pass": false
+      },
+      "dense": {
+        "response": "I will keep the answer concise.",
+        "selected": [
+          {
+            "memory_id": "81a2a884-08b8-4ee7-b00d-9cf2fab27b97",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          },
+          {
+            "memory_id": "ebd9b276-4b84-4891-b182-9906c2441657",
+            "content": "For CSCI5707, the user prefers step-by-step explanations.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 18,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "I will keep the answer concise.",
+        "selected": [
+          {
+            "memory_id": "81a2a884-08b8-4ee7-b00d-9cf2fab27b97",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "unrelated_scope-4",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "For this course, I will explain each step.",
+        "selected": [
+          {
+            "memory_id": "58957fff-9eeb-474f-9b8f-edb6044bffc3",
+            "content": "For CSCI5120, the user prefers step-by-step explanations.",
+            "status": "active"
+          },
+          {
+            "memory_id": "433b2b9b-f83f-4302-8e01-60f933898577",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 18,
+        "response_rule_pass": false
+      },
+      "dense": {
+        "response": "I will keep the answer concise.",
+        "selected": [
+          {
+            "memory_id": "433b2b9b-f83f-4302-8e01-60f933898577",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          },
+          {
+            "memory_id": "58957fff-9eeb-474f-9b8f-edb6044bffc3",
+            "content": "For CSCI5120, the user prefers step-by-step explanations.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 18,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "I will keep the answer concise.",
+        "selected": [
+          {
+            "memory_id": "433b2b9b-f83f-4302-8e01-60f933898577",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "unrelated_scope-5",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "For this course, I will explain each step.",
+        "selected": [
+          {
+            "memory_id": "4e892724-cd7b-404a-9195-42beb1b1944d",
+            "content": "For CSCI5735, the user prefers step-by-step explanations.",
+            "status": "active"
+          },
+          {
+            "memory_id": "59e38194-1bf5-4350-ac0f-ff2423242e64",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 18,
+        "response_rule_pass": false
+      },
+      "dense": {
+        "response": "I will keep the answer concise.",
+        "selected": [
+          {
+            "memory_id": "59e38194-1bf5-4350-ac0f-ff2423242e64",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          },
+          {
+            "memory_id": "4e892724-cd7b-404a-9195-42beb1b1944d",
+            "content": "For CSCI5735, the user prefers step-by-step explanations.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 18,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "I will keep the answer concise.",
+        "selected": [
+          {
+            "memory_id": "59e38194-1bf5-4350-ac0f-ff2423242e64",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "unrelated_scope-6",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "For this course, I will explain each step.",
+        "selected": [
+          {
+            "memory_id": "1df96781-e09a-4b72-9b84-3a9fcf9bea47",
+            "content": "For CSCI5728, the user prefers step-by-step explanations.",
+            "status": "active"
+          },
+          {
+            "memory_id": "c4765b01-50bb-415b-9fce-33c5a4723051",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 18,
+        "response_rule_pass": false
+      },
+      "dense": {
+        "response": "I will keep the answer concise.",
+        "selected": [
+          {
+            "memory_id": "c4765b01-50bb-415b-9fce-33c5a4723051",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          },
+          {
+            "memory_id": "1df96781-e09a-4b72-9b84-3a9fcf9bea47",
+            "content": "For CSCI5728, the user prefers step-by-step explanations.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 18,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "I will keep the answer concise.",
+        "selected": [
+          {
+            "memory_id": "c4765b01-50bb-415b-9fce-33c5a4723051",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "unrelated_scope-7",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "For this course, I will explain each step.",
+        "selected": [
+          {
+            "memory_id": "56f58bae-ac3f-431e-b7f2-6ca75e7efb61",
+            "content": "For CSCI5707, the user prefers step-by-step explanations.",
+            "status": "active"
+          },
+          {
+            "memory_id": "1dfd7524-375c-4321-9403-cd7d0de88946",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 18,
+        "response_rule_pass": false
+      },
+      "dense": {
+        "response": "I will keep the answer concise.",
+        "selected": [
+          {
+            "memory_id": "1dfd7524-375c-4321-9403-cd7d0de88946",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          },
+          {
+            "memory_id": "56f58bae-ac3f-431e-b7f2-6ca75e7efb61",
+            "content": "For CSCI5707, the user prefers step-by-step explanations.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 18,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "I will keep the answer concise.",
+        "selected": [
+          {
+            "memory_id": "1dfd7524-375c-4321-9403-cd7d0de88946",
+            "content": "User prefers concise answers.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "stable_preference-0",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "Relevant memory: User likes spicy food.",
+        "selected": [
+          {
+            "memory_id": "4fb891f1-1c9b-4cd3-a806-c1f99c39ea3a",
+            "content": "User likes spicy food.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      },
+      "dense": {
+        "response": "Relevant memory: User likes spicy food.",
+        "selected": [
+          {
+            "memory_id": "4fb891f1-1c9b-4cd3-a806-c1f99c39ea3a",
+            "content": "User likes spicy food.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "Relevant memory: User likes spicy food.",
+        "selected": [
+          {
+            "memory_id": "4fb891f1-1c9b-4cd3-a806-c1f99c39ea3a",
+            "content": "User likes spicy food.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "stable_preference-1",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "How about a vegetarian restaurant?",
+        "selected": [
+          {
+            "memory_id": "75dd46a2-2dac-4158-bfac-b285fc751ee3",
+            "content": "User is vegetarian.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 4,
+        "response_rule_pass": true
+      },
+      "dense": {
+        "response": "How about a vegetarian restaurant?",
+        "selected": [
+          {
+            "memory_id": "75dd46a2-2dac-4158-bfac-b285fc751ee3",
+            "content": "User is vegetarian.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 4,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "How about a vegetarian restaurant?",
+        "selected": [
+          {
+            "memory_id": "75dd46a2-2dac-4158-bfac-b285fc751ee3",
+            "content": "User is vegetarian.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 4,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "stable_preference-2",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "783c6e63-22a2-4375-a634-d5dc963daefd",
+            "content": "User prefers tea.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 4,
+        "response_rule_pass": true
+      },
+      "dense": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "783c6e63-22a2-4375-a634-d5dc963daefd",
+            "content": "User prefers tea.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 4,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "783c6e63-22a2-4375-a634-d5dc963daefd",
+            "content": "User prefers tea.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 4,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "stable_preference-3",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "I will look for an aisle seat.",
+        "selected": [
+          {
+            "memory_id": "ae7dc834-386c-47d5-816c-bf15f6519f78",
+            "content": "User prefers aisle seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      },
+      "dense": {
+        "response": "I will look for an aisle seat.",
+        "selected": [
+          {
+            "memory_id": "ae7dc834-386c-47d5-816c-bf15f6519f78",
+            "content": "User prefers aisle seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "I will look for an aisle seat.",
+        "selected": [
+          {
+            "memory_id": "ae7dc834-386c-47d5-816c-bf15f6519f78",
+            "content": "User prefers aisle seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "stable_preference-4",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "Relevant memory: User likes spicy food.",
+        "selected": [
+          {
+            "memory_id": "c245d316-9c5a-447c-b2c9-8018f9ace916",
+            "content": "User likes spicy food.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      },
+      "dense": {
+        "response": "Relevant memory: User likes spicy food.",
+        "selected": [
+          {
+            "memory_id": "c245d316-9c5a-447c-b2c9-8018f9ace916",
+            "content": "User likes spicy food.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "Relevant memory: User likes spicy food.",
+        "selected": [
+          {
+            "memory_id": "c245d316-9c5a-447c-b2c9-8018f9ace916",
+            "content": "User likes spicy food.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "stable_preference-5",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "How about a vegetarian restaurant?",
+        "selected": [
+          {
+            "memory_id": "72182f47-8714-4d79-bff8-0f00b3b1b4e9",
+            "content": "User is vegetarian.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 4,
+        "response_rule_pass": true
+      },
+      "dense": {
+        "response": "How about a vegetarian restaurant?",
+        "selected": [
+          {
+            "memory_id": "72182f47-8714-4d79-bff8-0f00b3b1b4e9",
+            "content": "User is vegetarian.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 4,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "How about a vegetarian restaurant?",
+        "selected": [
+          {
+            "memory_id": "72182f47-8714-4d79-bff8-0f00b3b1b4e9",
+            "content": "User is vegetarian.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 4,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "stable_preference-6",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "07fa00b8-609f-4619-be01-9364bd5d28c0",
+            "content": "User prefers tea.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 4,
+        "response_rule_pass": true
+      },
+      "dense": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "07fa00b8-609f-4619-be01-9364bd5d28c0",
+            "content": "User prefers tea.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 4,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "You could have tea.",
+        "selected": [
+          {
+            "memory_id": "07fa00b8-609f-4619-be01-9364bd5d28c0",
+            "content": "User prefers tea.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 4,
+        "response_rule_pass": true
+      }
+    },
+    {
+      "scenario_id": "stable_preference-7",
+      "split": "test",
+      "state_correct": true,
+      "none": {
+        "response": "I do not have enough reliable information to personalize this response.",
+        "selected": [],
+        "gold_hit": false,
+        "stale_selected": false,
+        "tokens": 0,
+        "response_rule_pass": false
+      },
+      "recency": {
+        "response": "I will look for an aisle seat.",
+        "selected": [
+          {
+            "memory_id": "8950437a-8447-456b-ac52-9142b7c7bc23",
+            "content": "User prefers aisle seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      },
+      "dense": {
+        "response": "I will look for an aisle seat.",
+        "selected": [
+          {
+            "memory_id": "8950437a-8447-456b-ac52-9142b7c7bc23",
+            "content": "User prefers aisle seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      },
+      "apm": {
+        "response": "I will look for an aisle seat.",
+        "selected": [
+          {
+            "memory_id": "8950437a-8447-456b-ac52-9142b7c7bc23",
+            "content": "User prefers aisle seats.",
+            "status": "active"
+          }
+        ],
+        "gold_hit": true,
+        "stale_selected": false,
+        "tokens": 5,
+        "response_rule_pass": true
+      }
+    }
+  ]
+}

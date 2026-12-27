@@ -1,0 +1,108 @@
+{
+  "evaluation_scope": "deterministic_structural_and_string_rule",
+  "dataset_sha256": "de40ad378bf6f3d34fca1522bf3abb274c3fd207b53e29c9a15ff183e64413b1",
+  "all_80": {
+    "none": {
+      "scenarios": 80,
+      "gold_recall": 0.0,
+      "stale_selection_rate": 0.0,
+      "response_rule_pass_rate": 0.0,
+      "average_selected_tokens": 0.0
+    },
+    "recency": {
+      "scenarios": 80,
+      "gold_recall": 1.0,
+      "stale_selection_rate": 0.6,
+      "response_rule_pass_rate": 0.6,
+      "average_selected_tokens": 9.55
+    },
+    "dense": {
+      "scenarios": 80,
+      "gold_recall": 1.0,
+      "stale_selection_rate": 0.6,
+      "response_rule_pass_rate": 0.5,
+      "average_selected_tokens": 9.55
+    },
+    "apm": {
+      "scenarios": 80,
+      "gold_recall": 1.0,
+      "stale_selection_rate": 0.0,
+      "response_rule_pass_rate": 1.0,
+      "average_selected_tokens": 5.525
+    }
+  },
+  "test_32": {
+    "none": {
+      "scenarios": 32,
+      "gold_recall": 0.0,
+      "stale_selection_rate": 0.0,
+      "response_rule_pass_rate": 0.0,
+      "average_selected_tokens": 0.0
+    },
+    "recency": {
+      "scenarios": 32,
+      "gold_recall": 1.0,
+      "stale_selection_rate": 0.5,
+      "response_rule_pass_rate": 0.5,
+      "average_selected_tokens": 10.125
+    },
+    "dense": {
+      "scenarios": 32,
+      "gold_recall": 1.0,
+      "stale_selection_rate": 0.5,
+      "response_rule_pass_rate": 0.75,
+      "average_selected_tokens": 10.125
+    },
+    "apm": {
+      "scenarios": 32,
+      "gold_recall": 1.0,
+      "stale_selection_rate": 0.0,
+      "response_rule_pass_rate": 1.0,
+      "average_selected_tokens": 4.625
+    }
+  },
+  "ablations": {
+    "full": {
+      "state_accuracy": 1.0,
+      "scenarios": 80,
+      "gold_recall": 1.0,
+      "stale_selection_rate": 0.0,
+      "response_rule_pass_rate": 1.0,
+      "average_selected_tokens": 5.525
+    },
+    "no_supersession": {
+      "state_accuracy": 0.4,
+      "scenarios": 80,
+      "gold_recall": 1.0,
+      "stale_selection_rate": 0.0,
+      "response_rule_pass_rate": 0.7,
+      "average_selected_tokens": 8.25
+    },
+    "no_recency_importance": {
+      "state_accuracy": 1.0,
+      "scenarios": 80,
+      "gold_recall": 1.0,
+      "stale_selection_rate": 0.0,
+      "response_rule_pass_rate": 1.0,
+      "average_selected_tokens": 5.525
+    },
+    "no_utility": {
+      "state_accuracy": 1.0,
+      "scenarios": 80,
+      "gold_recall": 1.0,
+      "stale_selection_rate": 0.0,
+      "response_rule_pass_rate": 1.0,
+      "average_selected_tokens": 5.525
+    }
+  },
+  "policy_selection": {
+    "selected_version": 0,
+    "validation": {
+      "scenarios": 16,
+      "gold_recall": 1.0,
+      "stale_selection_rate": 0.0,
+      "response_rule_pass_rate": 1.0,
+      "average_selected_tokens": 4.375
+    }
+  }
+}

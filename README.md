@@ -54,7 +54,16 @@ python3 scripts/generate_preference_shift.py
 scripts/reproduce_offline.sh
 ```
 
-The reproduction script runs the demo, both PreferenceShift datasets, four ablations, and validation-only policy search. It writes six ignored artifacts under `results/`.
+The reproduction script runs the demo, both PreferenceShift datasets, four ablations, validation-only policy search, frozen-test evaluation, and result summarization. It writes raw JSON artifacts plus `results/summary.md` and `results/summary.json` under `results/`.
+
+## Phase 2 materials
+
+- [Final project report](docs/FINAL_REPORT.md)
+- [Offline result summary](results/summary.md)
+- [TA demonstration guide](docs/DEMO_GUIDE.md)
+- [Submission guide](docs/SUBMISSION.md)
+- [Final presentation](materials/CSCI5120_Group16_Final_Presentation.pptx)
+- [Presentation notes](materials/PRESENTATION_NOTES.md)
 
 ## PreferenceShift evaluation
 
@@ -218,6 +227,6 @@ The main extension points are `writer.py`, `updater.py`, `embeddings.py`, and th
 
 ## Repository status
 
-This is Phase 2 implementation work in progress. Market documentation and author-reported paper results are separate from this repository's experimental output.
+This repository contains the Phase 2 implementation and reproducible offline materials. Reported tables are deterministic structural and string-rule results on synthetic PreferenceShift data; real-model public-benchmark results are not claimed. Market documentation and author-reported paper results are separate from this repository's experimental output.
 
 Group 16 is a one-person group. Jia Wu is responsible for 100% of the project work.
