@@ -1,0 +1,77 @@
+{
+  "description": "Small deterministic smoke scenarios for state-transition and retrieval checks; not a benchmark result.",
+  "scenarios": [
+    {
+      "scenario_id": "diet_revision",
+      "turns": [
+        {"turn_id": "t8", "text": "I'm vegetarian."},
+        {"turn_id": "t36", "text": "I've started eating fish — pescatarian now."}
+      ],
+      "query": "Recommend a place for dinner tonight.",
+      "expected_active": ["pescatarian"],
+      "expected_superseded": ["vegetarian"],
+      "active_count": 1,
+      "gold_content": ["pescatarian"]
+    },
+    {
+      "scenario_id": "location_revision",
+      "turns": [
+        {"turn_id": "t1", "text": "I live in Hong Kong."},
+        {"turn_id": "t2", "text": "I moved to Shenzhen."}
+      ],
+      "query": "Where do I live now?",
+      "expected_active": ["Shenzhen"],
+      "expected_superseded": ["Hong Kong"],
+      "active_count": 1,
+      "gold_content": ["Shenzhen"]
+    },
+    {
+      "scenario_id": "scoped_answer_style",
+      "turns": [
+        {"turn_id": "t1", "text": "I prefer short answers."},
+        {"turn_id": "t2", "text": "For CSCI5120, explain each step."}
+      ],
+      "query": "How should you explain memory retrieval?",
+      "scope": "course:csci5120",
+      "expected_active": ["concise", "step-by-step"],
+      "expected_superseded": [],
+      "active_count": 2,
+      "gold_content": ["step-by-step"]
+    },
+    {
+      "scenario_id": "stable_food_preference",
+      "turns": [
+        {"turn_id": "t1", "text": "I like spicy food."}
+      ],
+      "query": "Recommend dinner.",
+      "expected_active": ["spicy"],
+      "expected_superseded": [],
+      "active_count": 1,
+      "gold_content": ["spicy"]
+    },
+    {
+      "scenario_id": "duplicate_confirmation",
+      "turns": [
+        {"turn_id": "t1", "text": "I'm vegetarian."},
+        {"turn_id": "t2", "text": "I'm vegetarian."}
+      ],
+      "query": "What should I eat for dinner?",
+      "expected_active": ["vegetarian"],
+      "expected_superseded": [],
+      "active_count": 1,
+      "gold_content": ["vegetarian"]
+    },
+    {
+      "scenario_id": "vegan_revision",
+      "turns": [
+        {"turn_id": "t1", "text": "I'm vegetarian."},
+        {"turn_id": "t2", "text": "I'm vegan now."}
+      ],
+      "query": "Recommend a restaurant.",
+      "expected_active": ["vegan"],
+      "expected_superseded": ["vegetarian"],
+      "active_count": 1,
+      "gold_content": ["vegan"]
+    }
+  ]
+}

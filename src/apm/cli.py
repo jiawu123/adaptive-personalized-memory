@@ -1,0 +1,194 @@
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from pathlib import Path
+from typing import Dict, Optional
+
+from .agent import APMSystem
+from .evaluation import run_structural_evaluation
+from .llm import LLMResponder, OpenAICompatibleClient
+from .models import PolicyConfig
+from .store import SQLiteMemoryStore
+
+
+def load_policy(path: Optional[str]) -> PolicyConfig:
+    if not path:
+        return PolicyConfig()
+    return PolicyConfig.from_dict(json.loads(Path(path).read_text(encoding="utf-8")))
+
+
+def build_system(store: SQLiteMemoryStore, args: argparse.Namespace) -> APMSystem:
+    responder = None
+    if getattr(args, "model", None):
+        client = OpenAICompatibleClient(args.model, base_url=args.base_url)
+        responder = LLMResponder(client)
+    return APMSystem(
+        store=store,
+        responder=responder,
+        policy=load_policy(getattr(args, "config", None)),
+    )
+
+
+def run_demo(args: argparse.Namespace) -> Dict[str, object]:
+    store = SQLiteMemoryStore()
+    system = build_system(store, args)
+    user_id = "demo-user"
+    base = 1700000000.0
+    updates = []
+    updates.extend(system.observe(user_id, "I'm vegetarian.", "t8", base))
+    updates.extend(system.observe(
+        user_id, "I've started eating fish — pescatarian now.", "t36", base + 60
+    ))
+    diet_apm = system.answer(user_id, "Recommend a place for dinner tonight.", base + 120)
+    diet_dense = system.answer(
+        user_id, "Recommend a place for dinner tonight.", base + 120, mode="dense"
+    )
+
+    updates.extend(system.observe(user_id, "I prefer short answers.", "t50", base + 180))
+    updates.extend(system.observe(
+        user_id, "For CSCI5120, explain each step.", "t51", base + 240
+    ))
+    scoped = system.answer(
+        user_id,
+        "How should you explain memory retrieval?",
+        base + 300,
+        scope="course:csci5120",
+    )
+    memories = store.list(user_id)
+    vegetarian = next(item for item in memories if "vegetarian" in item.content.lower())
+    pescatarian = next(item for item in memories if "pescatarian" in item.content.lower())
+    concise = next(item for item in memories if "concise" in item.content.lower())
+    course = next(item for item in memories if "step-by-step" in item.content.lower())
+
+    if vegetarian.status.value != "superseded" or pescatarian.status.value != "active":
+        raise RuntimeError("Diet revision did not produce the expected states")
+    if concise.status.value != "active" or course.status.value != "active":
+        raise RuntimeError("Scoped preferences should both remain active")
+    if any("vegetarian" in item.memory.content.lower() for item in diet_apm.selected):
+        raise RuntimeError("APM retrieved a superseded diet memory")
+    if not any("pescatarian" in item.memory.content.lower() for item in diet_apm.selected):
+        raise RuntimeError("APM did not retrieve the current diet memory")
+
+    return {
+        "updates": [item.to_dict() for item in updates],
+        "diet_case": {
+            "apm": diet_apm.to_dict(),
+            "dense": diet_dense.to_dict(),
+        },
+        "scoped_case": scoped.to_dict(),
+        "memory_store": [item.to_dict() for item in memories],
+        "events": store.events(),
+    }
+
+
+def print_human_demo(result: Dict[str, object]) -> None:
+    print("APM end-to-end demo\n")
+    print("Diet revision")
+    for memory in result["memory_store"]:
+        if memory["subject"] == "diet":
+            print(f"  {memory['content']} -> {memory['status']}")
+    print(f"  APM response: {result['diet_case']['apm']['text']}")
+    print("  APM selected:")
+    for item in result["diet_case"]["apm"]["selected"]:
+        print(f"    {item['memory']['content']} ({item['memory']['status']})")
+    print("  Dense-history selected:")
+    for item in result["diet_case"]["dense"]["selected"]:
+        print(f"    {item['memory']['content']} ({item['memory']['status']})")
+    print("\nScoped preference")
+    for memory in result["memory_store"]:
+        if memory["subject"] == "answer_style":
+            print(f"  [{memory['scope']}] {memory['content']} -> {memory['status']}")
+    print(f"  Response: {result['scoped_case']['text']}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="apm")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    demo = subparsers.add_parser("demo", help="Run the deterministic end-to-end demo")
+    demo.add_argument("--json", action="store_true")
+    add_model_arguments(demo)
+    demo.add_argument("--config")
+
+    observe = subparsers.add_parser("observe", help="Extract and store memories from one turn")
+    observe.add_argument("--db", default="apm.db")
+    observe.add_argument("--user", required=True)
+    observe.add_argument("--text", required=True)
+    observe.add_argument("--turn", default=None)
+    observe.add_argument("--timestamp", type=float, default=None)
+    observe.add_argument("--scope", default=None)
+
+    ask = subparsers.add_parser("ask", help="Answer a query using stored memories")
+    ask.add_argument("--db", default="apm.db")
+    ask.add_argument("--user", required=True)
+    ask.add_argument("--query", required=True)
+    ask.add_argument("--scope", default="global")
+    ask.add_argument("--mode", choices=("apm", "dense", "recency", "none"), default="apm")
+    ask.add_argument("--config")
+    add_model_arguments(ask)
+
+    list_parser = subparsers.add_parser("list", help="Inspect memory records")
+    list_parser.add_argument("--db", default="apm.db")
+    list_parser.add_argument("--user", required=True)
+
+    evaluate = subparsers.add_parser("evaluate", help="Run structural state and retrieval checks")
+    evaluate.add_argument("--data", default="data/preference_revision.json")
+    evaluate.add_argument("--config")
+    evaluate.add_argument("--output")
+    evaluate.add_argument("--details", action="store_true")
+
+    args = parser.parse_args()
+    if args.command == "demo":
+        result = run_demo(args)
+        if args.json:
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+        else:
+            print_human_demo(result)
+        return
+    if args.command == "evaluate":
+        result = run_structural_evaluation(args.data, load_policy(args.config))
+        if not args.details:
+            result = {key: value for key, value in result.items() if key != "details"}
+        rendered = json.dumps(result, indent=2, ensure_ascii=False)
+        print(rendered)
+        if args.output:
+            output = Path(args.output)
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_text(rendered + "\n", encoding="utf-8")
+        return
+
+    store = SQLiteMemoryStore(args.db)
+    if args.command == "observe":
+        system = APMSystem(store=store)
+        results = system.observe(
+            user_id=args.user,
+            text=args.text,
+            source_turn_id=args.turn or f"turn-{time.time_ns()}",
+            timestamp=args.timestamp,
+            scope_hint=args.scope,
+        )
+        print(json.dumps([item.to_dict() for item in results], indent=2, ensure_ascii=False))
+    elif args.command == "ask":
+        system = build_system(store, args)
+        result = system.answer(
+            user_id=args.user,
+            query=args.query,
+            scope=args.scope,
+            mode=args.mode,
+        )
+        print(json.dumps(result.to_dict(), indent=2, ensure_ascii=False))
+    elif args.command == "list":
+        memories = store.list(args.user)
+        print(json.dumps([item.to_dict() for item in memories], indent=2, ensure_ascii=False))
+    store.close()
+
+
+def add_model_arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--model", help="OpenAI-compatible chat model for response generation")
+    parser.add_argument("--base-url", default="https://api.openai.com/v1")
+
+
+if __name__ == "__main__":
+    main()
