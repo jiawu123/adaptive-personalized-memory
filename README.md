@@ -12,8 +12,11 @@ The current implementation is a deterministic reference pipeline. It supports ex
 - Duplicate confirmation without duplicate records.
 - Cosine candidate scoring with recency, importance, utility, type matching, scope matching, and token-budget packing.
 - Dense-history and recency-history baselines that retain superseded records for comparison.
-- A persistent CLI, an end-to-end demo, and a small structural evaluation suite.
-- Optional OpenAI-compatible response generation. Memory extraction and relation classification currently use deterministic rules.
+- A persistent CLI, an end-to-end demo, and twenty hand-authored PreferenceShift development scenarios.
+- Optional OpenAI-compatible memory extraction, relation classification, and response generation.
+- JSON responses with schema validation, scope guards for contradictions, and per-call token/latency logs.
+- Optional SQLite response caching with separate API-call and cache-hit counts.
+- Detailed evaluation artifacts with dataset hashes, selected memory IDs, response text, and per-scenario metrics.
 
 ## Requirements
 
@@ -49,23 +52,46 @@ PYTHONPATH=src python3 -m apm list --db apm.db --user alice
 
 Use `--mode dense` or `--mode recency` on `ask` to compare retrieval behavior. These modes intentionally search the full stored history. `--mode none` disables memory.
 
-For real response generation, set `OPENAI_API_KEY` and add `--model MODEL_NAME`. `--base-url` can select an OpenAI-compatible endpoint. Without `--model`, the demo uses a deterministic responder so that the memory mechanics can be checked without an API call.
+For real response generation, set `OPENAI_API_KEY` and add `--model MODEL_NAME`. Add `--llm-memory` on `observe` or `evaluate` to use the same model for memory extraction and relation classification. `--base-url` can select an OpenAI-compatible endpoint. Add `--cache .cache/llm.sqlite3` to reuse identical responses. Without `--model`, the pipeline uses deterministic rules and a deterministic responder.
+
+Example with a model-backed write path:
+
+```bash
+PYTHONPATH=src python3 -m apm observe \
+  --db apm.db --user alice --turn t3 \
+  --text "I prefer tea now." \
+  --model MODEL_NAME --llm-memory
+```
 
 ## Structural evaluation
 
 ```bash
-PYTHONPATH=src python3 -m apm evaluate --data data/preference_revision.json
-PYTHONPATH=src python3 -m apm evaluate --data data/preference_revision.json --output results/structural.json
+PYTHONPATH=src python3 -m apm evaluate --data data/preference_shift.json
+PYTHONPATH=src python3 -m apm evaluate \
+  --data data/preference_shift.json \
+  --output results/preference_shift_rules.json
 ```
 
-The six included scenarios are synthetic smoke cases, not a published benchmark. The reported metrics are limited to:
+Run the complete LLM pipeline and save every response, selected memory, and model call log:
+
+```bash
+PYTHONPATH=src python3 -m apm evaluate \
+  --data data/preference_shift.json \
+  --model MODEL_NAME --llm-memory \
+  --cache .cache/llm.sqlite3 \
+  --output results/preference_shift_llm.json
+```
+
+The twenty included scenarios are synthetic development cases, not a published benchmark. The reported metrics are limited to:
 
 - state accuracy against expected active and superseded records;
 - gold-content retrieval rate;
 - stale-selection rate;
-- selected-token count.
+- response pass rate under explicit string-matching rules;
+- selected-token count;
+- model token usage and latency when the LLM pipeline is enabled.
 
-They are not LLM answer accuracy, preference-following accuracy, or evidence of superiority over commercial products.
+The string-matching response metric is not an LLM-judge score. Development-suite results are not evidence of superiority over commercial products. The earlier six-scenario file remains available as `data/preference_revision.json`.
 
 ## Configuration
 
@@ -74,12 +100,12 @@ They are not LLM answer accuracy, preference-following accuracy, or evidence of 
 ## Architecture
 
 ```text
-User turn → RuleBasedWriter → RuleBasedUpdateManager → SQLiteMemoryStore
-                                                         ↓
+User turn → Memory Writer → Relation Classifier → SQLiteMemoryStore
+                                                   ↓
 Query → Embedding → Filter → Rank → Token packing → Responder
 ```
 
-The main extension points are `writer.py`, `updater.py`, `embeddings.py`, and the responder interface in `agent.py`. The next research stages are LLM-based extraction and relation classification, public benchmark loaders, answer-quality metrics, ablations, and validation-only policy adaptation.
+The main extension points are `writer.py`, `updater.py`, `embeddings.py`, and the responder interface in `agent.py`. The next research stages are real-model PreferenceShift runs, public benchmark loaders, semantic answer-quality evaluation, ablations, and validation-only policy adaptation.
 
 ## Repository status
 

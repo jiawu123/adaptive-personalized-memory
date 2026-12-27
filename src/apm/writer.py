@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import json
 import re
 import time
 from typing import List, Optional
 
+from .llm import OpenAICompatibleClient
 from .models import MemoryCandidate, MemoryType
 
 
@@ -20,7 +22,7 @@ class RuleBasedWriter:
         lower = normalized.lower()
         timestamp = timestamp if timestamp is not None else time.time()
         correction = bool(
-            re.search(r"\b(now|instead|started|moved|correct|changed)\b", lower)
+            re.search(r"\b(now|instead|started|moved|correct|changed|switched)\b", lower)
         )
 
         if "pescatarian" in lower or (
@@ -57,6 +59,28 @@ class RuleBasedWriter:
             return [self._candidate(
                 user_id, "User prefers concise answers.", "answer_style",
                 scope_hint or "global", source_turn_id, timestamp, correction, 0.7,
+            )]
+        if re.search(r"\bi prefer (?:detailed|long) answers\b", lower):
+            return [self._candidate(
+                user_id, "User prefers detailed answers.", "answer_style",
+                scope_hint or "global", source_turn_id, timestamp, correction, 0.7,
+            )]
+
+        switched_drink = re.search(r"\bi switched to (coffee|tea)\b", lower)
+        preferred_drink = re.search(r"\bi (?:now )?prefer (coffee|tea)\b", lower)
+        drink_match = switched_drink or preferred_drink
+        if drink_match:
+            drink = drink_match.group(1)
+            return [self._candidate(
+                user_id, f"User prefers {drink}.", "beverage", "global",
+                source_turn_id, timestamp, correction, 0.6,
+            )]
+        preferred_seat = re.search(r"\bi (?:now )?prefer (window|aisle) seats?\b", lower)
+        if preferred_seat:
+            seat = preferred_seat.group(1)
+            return [self._candidate(
+                user_id, f"User prefers {seat} seats.", "seat", "global",
+                source_turn_id, timestamp, correction, 0.6,
             )]
 
         moved_match = re.search(r"\bi (?:moved|have moved) to ([^.!?]+)", normalized, re.I)
@@ -103,3 +127,81 @@ class RuleBasedWriter:
             importance=importance,
             explicit_correction=correction,
         )
+
+
+class LLMWriter:
+    def __init__(self, client: OpenAICompatibleClient):
+        self.client = client
+
+    def extract(
+        self,
+        user_id: str,
+        text: str,
+        source_turn_id: str,
+        timestamp: Optional[float] = None,
+        scope_hint: Optional[str] = None,
+    ) -> List[MemoryCandidate]:
+        if not text.strip():
+            return []
+        timestamp = timestamp if timestamp is not None else time.time()
+        messages = [
+            {
+                "role": "system",
+                "content": (
+                    "Extract only explicit, durable user preferences, profile facts, commitments, "
+                    "and useful experiences from the supplied user turn. Return JSON with a "
+                    "candidates array. Each candidate must contain content, memory_type "
+                    "(preference, profile, commitment, episode), subject, scope, importance, "
+                    "confidence, and explicit_correction. Content must be atomic and self-contained. "
+                    "Use stable lowercase subject labels such as diet, location, answer_style, "
+                    "beverage, or seat. Use scope global unless the user gives a narrower context. "
+                    "Set explicit_correction only when the user changes or corrects earlier "
+                    "information. Do not infer sensitive attributes, answer the user's question, "
+                    "or store routine chit-chat. Return an empty candidates array when nothing "
+                    "should persist."
+                ),
+            },
+            {
+                "role": "user",
+                "content": json.dumps({
+                    "text": text,
+                    "scope_hint": scope_hint,
+                }, ensure_ascii=False),
+            },
+        ]
+        payload = self.client.complete_json(messages, operation="memory_writer")
+        candidates = payload.get("candidates", [])
+        if not isinstance(candidates, list):
+            raise ValueError("memory_writer candidates must be an array")
+        results = []
+        for item in candidates:
+            if not isinstance(item, dict):
+                raise ValueError("Each memory candidate must be an object")
+            content = str(item.get("content", "")).strip()
+            subject = str(item.get("subject", "")).strip().lower().replace(" ", "_")
+            if not content or not subject:
+                raise ValueError("Memory candidates require content and subject")
+            correction = item.get("explicit_correction", False)
+            if not isinstance(correction, bool):
+                raise ValueError("explicit_correction must be boolean")
+            scope = scope_hint or str(item.get("scope", "global")).strip().lower()
+            results.append(MemoryCandidate(
+                user_id=user_id,
+                content=content,
+                memory_type=MemoryType(str(item.get("memory_type", "preference")).lower()),
+                subject=subject,
+                scope=scope or "global",
+                source_turn_id=source_turn_id,
+                timestamp=timestamp,
+                importance=self._unit_interval(item.get("importance", 0.5)),
+                confidence=self._unit_interval(item.get("confidence", 1.0)),
+                explicit_correction=correction,
+            ))
+        return results
+
+    @staticmethod
+    def _unit_interval(value: object) -> float:
+        number = float(value)
+        if not 0.0 <= number <= 1.0:
+            raise ValueError("importance and confidence must be between 0 and 1")
+        return number

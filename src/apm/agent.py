@@ -31,9 +31,21 @@ class HeuristicResponder:
                 return "How about a vegan restaurant?"
             if "vegetarian" in joined:
                 return "How about a vegetarian restaurant?"
+        if any(word in lower_query for word in ("drink", "beverage")):
+            if "tea" in joined:
+                return "You could have tea."
+            if "coffee" in joined:
+                return "You could have coffee."
+        if any(word in lower_query for word in ("flight", "seat")):
+            if "window" in joined:
+                return "I will look for a window seat."
+            if "aisle" in joined:
+                return "I will look for an aisle seat."
         if "explain" in lower_query or "answer" in lower_query:
             if "step-by-step" in joined:
                 return "For CSCI5120, I will explain each step."
+            if "detailed" in joined:
+                return "I will provide a detailed answer."
             if "concise" in joined:
                 return "I will keep the answer concise."
         return "Relevant memory: " + " ".join(contents)

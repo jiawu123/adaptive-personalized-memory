@@ -11,6 +11,8 @@ from .evaluation import run_structural_evaluation
 from .llm import LLMResponder, OpenAICompatibleClient
 from .models import PolicyConfig
 from .store import SQLiteMemoryStore
+from .updater import LLMRelationClassifier
+from .writer import LLMWriter
 
 
 def load_policy(path: Optional[str]) -> PolicyConfig:
@@ -19,14 +21,30 @@ def load_policy(path: Optional[str]) -> PolicyConfig:
     return PolicyConfig.from_dict(json.loads(Path(path).read_text(encoding="utf-8")))
 
 
-def build_system(store: SQLiteMemoryStore, args: argparse.Namespace) -> APMSystem:
-    responder = None
-    if getattr(args, "model", None):
-        client = OpenAICompatibleClient(args.model, base_url=args.base_url)
-        responder = LLMResponder(client)
+def create_client(args: argparse.Namespace) -> Optional[OpenAICompatibleClient]:
+    if not getattr(args, "model", None):
+        return None
+    return OpenAICompatibleClient(
+        args.model,
+        base_url=args.base_url,
+        cache_path=getattr(args, "cache", None),
+    )
+
+
+def build_system(
+    store: SQLiteMemoryStore,
+    args: argparse.Namespace,
+    client: Optional[OpenAICompatibleClient] = None,
+) -> APMSystem:
+    client = client or create_client(args)
+    llm_memory = getattr(args, "llm_memory", False)
+    if llm_memory and client is None:
+        raise ValueError("--llm-memory requires --model")
     return APMSystem(
         store=store,
-        responder=responder,
+        writer=LLMWriter(client) if llm_memory else None,
+        updater=LLMRelationClassifier(client) if llm_memory else None,
+        responder=LLMResponder(client) if client else None,
         policy=load_policy(getattr(args, "config", None)),
     )
 
@@ -119,6 +137,8 @@ def main() -> None:
     observe.add_argument("--turn", default=None)
     observe.add_argument("--timestamp", type=float, default=None)
     observe.add_argument("--scope", default=None)
+    observe.add_argument("--config")
+    add_model_arguments(observe, memory=True)
 
     ask = subparsers.add_parser("ask", help="Answer a query using stored memories")
     ask.add_argument("--db", default="apm.db")
@@ -133,11 +153,12 @@ def main() -> None:
     list_parser.add_argument("--db", default="apm.db")
     list_parser.add_argument("--user", required=True)
 
-    evaluate = subparsers.add_parser("evaluate", help="Run structural state and retrieval checks")
-    evaluate.add_argument("--data", default="data/preference_revision.json")
+    evaluate = subparsers.add_parser("evaluate", help="Run PreferenceShift evaluation")
+    evaluate.add_argument("--data", default="data/preference_shift.json")
     evaluate.add_argument("--config")
     evaluate.add_argument("--output")
     evaluate.add_argument("--details", action="store_true")
+    add_model_arguments(evaluate, memory=True)
 
     args = parser.parse_args()
     if args.command == "demo":
@@ -148,20 +169,29 @@ def main() -> None:
             print_human_demo(result)
         return
     if args.command == "evaluate":
-        result = run_structural_evaluation(args.data, load_policy(args.config))
-        if not args.details:
-            result = {key: value for key, value in result.items() if key != "details"}
-        rendered = json.dumps(result, indent=2, ensure_ascii=False)
-        print(rendered)
+        client = create_client(args)
+        result = run_structural_evaluation(
+            args.data,
+            load_policy(args.config),
+            system_factory=lambda store: build_system(store, args, client),
+        )
+        if client:
+            result["llm_usage"] = client.usage_summary()
+        full_output = json.dumps(result, indent=2, ensure_ascii=False)
+        console_result = result if args.details else {
+            key: value for key, value in result.items()
+            if key not in ("details", "llm_usage")
+        }
+        print(json.dumps(console_result, indent=2, ensure_ascii=False))
         if args.output:
             output = Path(args.output)
             output.parent.mkdir(parents=True, exist_ok=True)
-            output.write_text(rendered + "\n", encoding="utf-8")
+            output.write_text(full_output + "\n", encoding="utf-8")
         return
 
     store = SQLiteMemoryStore(args.db)
     if args.command == "observe":
-        system = APMSystem(store=store)
+        system = build_system(store, args)
         results = system.observe(
             user_id=args.user,
             text=args.text,
@@ -185,9 +215,16 @@ def main() -> None:
     store.close()
 
 
-def add_model_arguments(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--model", help="OpenAI-compatible chat model for response generation")
+def add_model_arguments(parser: argparse.ArgumentParser, memory: bool = False) -> None:
+    parser.add_argument("--model", help="OpenAI-compatible chat model")
     parser.add_argument("--base-url", default="https://api.openai.com/v1")
+    parser.add_argument("--cache", help="SQLite path for identical-request response caching")
+    if memory:
+        parser.add_argument(
+            "--llm-memory",
+            action="store_true",
+            help="Use the model for memory extraction and relation classification",
+        )
 
 
 if __name__ == "__main__":

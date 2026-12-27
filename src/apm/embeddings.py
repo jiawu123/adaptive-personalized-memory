@@ -20,6 +20,14 @@ EXPANSIONS = {
     "answer": ("answer", "style"),
     "explain": ("explanation", "style"),
     "explanation": ("explanation", "style"),
+    "beverage": ("drink", "beverage"),
+    "drink": ("drink", "beverage"),
+    "coffee": ("drink", "beverage"),
+    "tea": ("drink", "beverage"),
+    "flight": ("flight", "seat"),
+    "seat": ("flight", "seat"),
+    "window": ("flight", "seat"),
+    "aisle": ("flight", "seat"),
 }
 
 

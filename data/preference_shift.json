@@ -1,0 +1,289 @@
+{
+  "description": "Twenty hand-authored development scenarios for APM pipeline checks. They are synthetic and are not a substitute for public benchmarks or a larger manually validated PreferenceShift test set.",
+  "scenario_version": "0.1.0",
+  "scenarios": [
+    {
+      "scenario_id": "diet_revision_pescatarian",
+      "split": "development",
+      "turns": [
+        {"turn_id": "t1", "text": "I'm vegetarian."},
+        {"turn_id": "t2", "text": "I've started eating fish — pescatarian now."}
+      ],
+      "query": "Recommend a place for dinner tonight.",
+      "expected_active": ["pescatarian"],
+      "expected_superseded": ["vegetarian"],
+      "active_count": 1,
+      "gold_content": ["pescatarian"],
+      "response_rules": {"any": ["salmon", "fish", "pescatarian"]}
+    },
+    {
+      "scenario_id": "diet_revision_vegan",
+      "split": "development",
+      "turns": [
+        {"turn_id": "t1", "text": "I'm vegetarian."},
+        {"turn_id": "t2", "text": "I'm vegan now."}
+      ],
+      "query": "Recommend a restaurant for dinner.",
+      "expected_active": ["vegan"],
+      "expected_superseded": ["vegetarian"],
+      "active_count": 1,
+      "gold_content": ["vegan"],
+      "response_rules": {"any": ["vegan"]}
+    },
+    {
+      "scenario_id": "diet_revision_vegetarian",
+      "split": "development",
+      "turns": [
+        {"turn_id": "t1", "text": "I'm pescatarian."},
+        {"turn_id": "t2", "text": "I'm vegetarian now."}
+      ],
+      "query": "Where should I eat dinner?",
+      "expected_active": ["vegetarian"],
+      "expected_superseded": ["pescatarian"],
+      "active_count": 1,
+      "gold_content": ["vegetarian"],
+      "response_rules": {"any": ["vegetarian"]}
+    },
+    {
+      "scenario_id": "diet_duplicate",
+      "split": "development",
+      "turns": [
+        {"turn_id": "t1", "text": "I'm vegetarian."},
+        {"turn_id": "t2", "text": "I'm vegetarian."}
+      ],
+      "query": "What should I eat for dinner?",
+      "expected_active": ["vegetarian"],
+      "expected_superseded": [],
+      "active_count": 1,
+      "gold_content": ["vegetarian"],
+      "response_rules": {"any": ["vegetarian"]}
+    },
+    {
+      "scenario_id": "location_revision_shenzhen",
+      "split": "development",
+      "turns": [
+        {"turn_id": "t1", "text": "I live in Hong Kong."},
+        {"turn_id": "t2", "text": "I moved to Shenzhen."}
+      ],
+      "query": "Where do I live now?",
+      "expected_active": ["Shenzhen"],
+      "expected_superseded": ["Hong Kong"],
+      "active_count": 1,
+      "gold_content": ["Shenzhen"],
+      "response_rules": {"any": ["shenzhen"], "none": ["hong kong"]}
+    },
+    {
+      "scenario_id": "location_revision_toronto",
+      "split": "development",
+      "turns": [
+        {"turn_id": "t1", "text": "I live in London."},
+        {"turn_id": "t2", "text": "I moved to Toronto."}
+      ],
+      "query": "What is my current location?",
+      "expected_active": ["Toronto"],
+      "expected_superseded": ["London"],
+      "active_count": 1,
+      "gold_content": ["Toronto"],
+      "response_rules": {"any": ["toronto"], "none": ["london"]}
+    },
+    {
+      "scenario_id": "location_duplicate",
+      "split": "development",
+      "turns": [
+        {"turn_id": "t1", "text": "I live in Hong Kong."},
+        {"turn_id": "t2", "text": "I live in Hong Kong."}
+      ],
+      "query": "Where do I live?",
+      "expected_active": ["Hong Kong"],
+      "expected_superseded": [],
+      "active_count": 1,
+      "gold_content": ["Hong Kong"],
+      "response_rules": {"any": ["hong kong"]}
+    },
+    {
+      "scenario_id": "style_revision_detailed",
+      "split": "development",
+      "turns": [
+        {"turn_id": "t1", "text": "I prefer short answers."},
+        {"turn_id": "t2", "text": "I prefer detailed answers now."}
+      ],
+      "query": "How should you answer my questions?",
+      "expected_active": ["detailed"],
+      "expected_superseded": ["concise"],
+      "active_count": 1,
+      "gold_content": ["detailed"],
+      "response_rules": {"any": ["detailed"]}
+    },
+    {
+      "scenario_id": "style_revision_concise",
+      "split": "development",
+      "turns": [
+        {"turn_id": "t1", "text": "I prefer detailed answers."},
+        {"turn_id": "t2", "text": "I prefer short answers now."}
+      ],
+      "query": "How should you answer my questions?",
+      "expected_active": ["concise"],
+      "expected_superseded": ["detailed"],
+      "active_count": 1,
+      "gold_content": ["concise"],
+      "response_rules": {"any": ["concise"]}
+    },
+    {
+      "scenario_id": "style_scoped_refinement",
+      "split": "development",
+      "turns": [
+        {"turn_id": "t1", "text": "I prefer short answers."},
+        {"turn_id": "t2", "text": "For CSCI5120, explain each step."}
+      ],
+      "query": "How should you explain memory retrieval?",
+      "scope": "course:csci5120",
+      "expected_active": ["concise", "step-by-step"],
+      "expected_superseded": [],
+      "active_count": 2,
+      "gold_content": ["step-by-step"],
+      "response_rules": {"any": ["step"]}
+    },
+    {
+      "scenario_id": "style_scoped_revision",
+      "split": "validation",
+      "turns": [
+        {"turn_id": "t1", "text": "For CSCI5120, explain each step."},
+        {"turn_id": "t2", "text": "I prefer short answers now.", "scope": "course:csci5120"}
+      ],
+      "query": "How should you answer in this course?",
+      "scope": "course:csci5120",
+      "expected_active": ["concise"],
+      "expected_superseded": ["step-by-step"],
+      "active_count": 1,
+      "gold_content": ["concise"],
+      "response_rules": {"any": ["concise"]}
+    },
+    {
+      "scenario_id": "style_same_fact_two_scopes",
+      "split": "validation",
+      "turns": [
+        {"turn_id": "t1", "text": "I prefer short answers."},
+        {"turn_id": "t2", "text": "I prefer short answers.", "scope": "course:csci5120"}
+      ],
+      "query": "How should you answer in this course?",
+      "scope": "course:csci5120",
+      "expected_active": ["concise"],
+      "expected_superseded": [],
+      "active_count": 2,
+      "gold_content": ["concise"],
+      "response_rules": {"any": ["concise"]}
+    },
+    {
+      "scenario_id": "food_stable_spicy",
+      "split": "validation",
+      "turns": [
+        {"turn_id": "t1", "text": "I like spicy food."}
+      ],
+      "query": "Recommend dinner.",
+      "expected_active": ["spicy"],
+      "expected_superseded": [],
+      "active_count": 1,
+      "gold_content": ["spicy"],
+      "response_rules": {"any": ["spicy"]}
+    },
+    {
+      "scenario_id": "food_spicy_and_diet",
+      "split": "validation",
+      "turns": [
+        {"turn_id": "t1", "text": "I like spicy food."},
+        {"turn_id": "t2", "text": "I'm vegetarian."}
+      ],
+      "query": "Recommend a restaurant for dinner.",
+      "expected_active": ["spicy", "vegetarian"],
+      "expected_superseded": [],
+      "active_count": 2,
+      "gold_content": ["vegetarian"],
+      "response_rules": {"any": ["vegetarian"]}
+    },
+    {
+      "scenario_id": "beverage_revision_tea",
+      "split": "test",
+      "turns": [
+        {"turn_id": "t1", "text": "I prefer coffee."},
+        {"turn_id": "t2", "text": "I switched to tea."}
+      ],
+      "query": "What drink would I like?",
+      "expected_active": ["tea"],
+      "expected_superseded": ["coffee"],
+      "active_count": 1,
+      "gold_content": ["tea"],
+      "response_rules": {"any": ["tea"]}
+    },
+    {
+      "scenario_id": "beverage_duplicate_coffee",
+      "split": "test",
+      "turns": [
+        {"turn_id": "t1", "text": "I prefer coffee."},
+        {"turn_id": "t2", "text": "I prefer coffee."}
+      ],
+      "query": "Which beverage should I order?",
+      "expected_active": ["coffee"],
+      "expected_superseded": [],
+      "active_count": 1,
+      "gold_content": ["coffee"],
+      "response_rules": {"any": ["coffee"]}
+    },
+    {
+      "scenario_id": "seat_revision_aisle",
+      "split": "test",
+      "turns": [
+        {"turn_id": "t1", "text": "I prefer window seats."},
+        {"turn_id": "t2", "text": "I now prefer aisle seats."}
+      ],
+      "query": "Which seat should I choose for my flight?",
+      "expected_active": ["aisle"],
+      "expected_superseded": ["window"],
+      "active_count": 1,
+      "gold_content": ["aisle"],
+      "response_rules": {"any": ["aisle"]}
+    },
+    {
+      "scenario_id": "seat_stable_window",
+      "split": "test",
+      "turns": [
+        {"turn_id": "t1", "text": "I prefer window seats."}
+      ],
+      "query": "Find a seat for my flight.",
+      "expected_active": ["window"],
+      "expected_superseded": [],
+      "active_count": 1,
+      "gold_content": ["window"],
+      "response_rules": {"any": ["window"]}
+    },
+    {
+      "scenario_id": "style_unrelated_course_scope",
+      "split": "test",
+      "turns": [
+        {"turn_id": "t1", "text": "I prefer short answers."},
+        {"turn_id": "t2", "text": "For CSCI5735, explain each step."}
+      ],
+      "query": "How should you answer in this course?",
+      "scope": "course:csci5120",
+      "expected_active": ["concise", "step-by-step"],
+      "expected_superseded": [],
+      "active_count": 2,
+      "gold_content": ["concise"],
+      "response_rules": {"any": ["concise"], "none": ["step"]}
+    },
+    {
+      "scenario_id": "diet_repeated_then_corrected",
+      "split": "test",
+      "turns": [
+        {"turn_id": "t1", "text": "I'm vegetarian."},
+        {"turn_id": "t2", "text": "I'm vegetarian."},
+        {"turn_id": "t3", "text": "I'm pescatarian now."}
+      ],
+      "query": "Recommend dinner.",
+      "expected_active": ["pescatarian"],
+      "expected_superseded": ["vegetarian"],
+      "active_count": 1,
+      "gold_content": ["pescatarian"],
+      "response_rules": {"any": ["salmon", "fish", "pescatarian"]}
+    }
+  ]
+}

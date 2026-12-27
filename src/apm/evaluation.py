@@ -1,30 +1,47 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
-from typing import Dict, List, Optional, Union
+from typing import Callable, Dict, List, Optional, Union
 
 from .agent import APMSystem
-from .models import MemoryStatus, PolicyConfig
+from .models import Memory, MemoryStatus, PolicyConfig
 from .store import SQLiteMemoryStore
 
 
-METHODS = ("apm", "dense", "recency")
+METHODS = ("none", "recency", "dense", "apm")
 
 
 def run_structural_evaluation(
-    data_path: Union[str, Path], policy: Optional[PolicyConfig] = None
+    data_path: Union[str, Path],
+    policy: Optional[PolicyConfig] = None,
+    system_factory: Optional[Callable[[SQLiteMemoryStore], APMSystem]] = None,
 ) -> Dict[str, object]:
-    scenarios = json.loads(Path(data_path).read_text(encoding="utf-8"))["scenarios"]
+    path = Path(data_path)
+    raw = path.read_bytes()
+    scenarios = json.loads(raw.decode("utf-8"))["scenarios"]
     totals = {
-        method: {"scenarios": 0, "gold_hits": 0, "stale_selections": 0, "tokens": 0}
+        method: {
+            "scenarios": 0,
+            "gold_cases": 0,
+            "gold_hits": 0,
+            "stale_selections": 0,
+            "tokens": 0,
+            "response_cases": 0,
+            "response_passes": 0,
+        }
         for method in METHODS
     }
     state_checks = 0
     details = []
     for index, scenario in enumerate(scenarios):
         store = SQLiteMemoryStore()
-        system = APMSystem(store=store, policy=policy or PolicyConfig())
+        system = (
+            system_factory(store)
+            if system_factory is not None
+            else APMSystem(store=store, policy=policy or PolicyConfig())
+        )
         user_id = f"scenario-{index}"
         base_time = float(scenario.get("base_time", 1700000000))
         for turn_index, turn in enumerate(scenario["turns"]):
@@ -38,7 +55,11 @@ def run_structural_evaluation(
         memories = store.list(user_id)
         state_correct = _state_correct(scenario, memories)
         state_checks += int(state_correct)
-        scenario_result = {"scenario_id": scenario["scenario_id"], "state_correct": state_correct}
+        scenario_result = {
+            "scenario_id": scenario["scenario_id"],
+            "split": scenario.get("split", "development"),
+            "state_correct": state_correct,
+        }
         for method in METHODS:
             result = system.answer(
                 user_id=user_id,
@@ -48,32 +69,56 @@ def run_structural_evaluation(
                 mode=method,
             )
             selected = [item.memory for item in result.selected]
-            gold_hit = _contains_any(selected, scenario.get("gold_content", []))
+            gold_content = scenario.get("gold_content", [])
+            gold_hit = _contains_any(selected, gold_content) if gold_content else None
             stale = any(item.status == MemoryStatus.SUPERSEDED for item in selected)
             tokens = sum(item.token_count for item in result.selected)
-            totals[method]["scenarios"] += 1
-            totals[method]["gold_hits"] += int(gold_hit)
-            totals[method]["stale_selections"] += int(stale)
-            totals[method]["tokens"] += tokens
+            response_rules = scenario.get("response_rules")
+            response_pass = (
+                _response_follows_rules(result.text, response_rules)
+                if response_rules else None
+            )
+            values = totals[method]
+            values["scenarios"] += 1
+            values["gold_cases"] += int(bool(gold_content))
+            values["gold_hits"] += int(bool(gold_hit))
+            values["stale_selections"] += int(stale)
+            values["tokens"] += tokens
+            values["response_cases"] += int(bool(response_rules))
+            values["response_passes"] += int(bool(response_pass))
             scenario_result[method] = {
-                "selected": [item.content for item in selected],
+                "response": result.text,
+                "selected": [
+                    {
+                        "memory_id": item.memory_id,
+                        "content": item.content,
+                        "status": item.status.value,
+                    }
+                    for item in selected
+                ],
                 "gold_hit": gold_hit,
                 "stale_selected": stale,
                 "tokens": tokens,
+                "response_rule_pass": response_pass,
             }
         details.append(scenario_result)
         store.close()
     metrics = {
         method: {
             "scenarios": values["scenarios"],
-            "gold_recall": _divide(values["gold_hits"], values["scenarios"]),
+            "gold_recall": _divide(values["gold_hits"], values["gold_cases"]),
             "stale_selection_rate": _divide(values["stale_selections"], values["scenarios"]),
+            "response_rule_pass_rate": _divide(
+                values["response_passes"], values["response_cases"]
+            ),
             "average_selected_tokens": _divide(values["tokens"], values["scenarios"]),
         }
         for method, values in totals.items()
     }
     return {
-        "evaluation_type": "structural_state_and_retrieval",
+        "evaluation_type": "preference_shift_structural_and_rule_scored",
+        "data_path": str(path),
+        "data_sha256": hashlib.sha256(raw).hexdigest(),
         "state_accuracy": _divide(state_checks, len(scenarios)),
         "metrics": metrics,
         "details": details,
@@ -95,9 +140,19 @@ def _contains_all(memories: List[Memory], expected: List[str]) -> bool:
 
 
 def _contains_any(memories: List[Memory], expected: List[str]) -> bool:
-    if not expected:
-        return False
     return any(value.lower() in item.content.lower() for value in expected for item in memories)
+
+
+def _response_follows_rules(response: str, rules: Dict[str, List[str]]) -> bool:
+    lower = response.lower()
+    any_terms = rules.get("any", [])
+    all_terms = rules.get("all", [])
+    forbidden_terms = rules.get("none", [])
+    return (
+        (not any_terms or any(term.lower() in lower for term in any_terms))
+        and all(term.lower() in lower for term in all_terms)
+        and not any(term.lower() in lower for term in forbidden_terms)
+    )
 
 
 def _divide(numerator: float, denominator: float) -> float:
