@@ -54,7 +54,17 @@ Use `--mode dense` or `--mode recency` on `ask` to compare retrieval behavior. T
 
 For real response generation, set `OPENAI_API_KEY` and add `--model MODEL_NAME`. Add `--llm-memory` on `observe` or `evaluate` to use the same model for memory extraction and relation classification. `--base-url` can select an OpenAI-compatible endpoint. Add `--cache .cache/llm.sqlite3` to reuse identical responses. Without `--model`, the pipeline uses deterministic rules and a deterministic responder.
 
-`OPENAI_MODEL` and `OPENAI_BASE_URL` can replace the corresponding CLI flags. CLI values take precedence. The API key must belong to the provider selected by the base URL.
+`OPENAI_MODEL` and `OPENAI_BASE_URL` can replace the corresponding CLI flags. CLI values take precedence. The API key must belong to the provider selected by the base URL. `MOONSHOT_API_KEY` is also accepted when `OPENAI_API_KEY` is not set.
+
+For Kimi API:
+
+```bash
+export OPENAI_API_KEY="your Kimi API key"
+export OPENAI_BASE_URL="https://api.moonshot.cn/v1"
+export OPENAI_MODEL="kimi-k3.1-pro"
+```
+
+Kimi K3 and K3.1 models use a fixed temperature. The client omits the temperature field for these model names, as required by the Kimi API compatibility documentation.
 
 A `401 Unauthorized` response means that the provider rejected authentication. Check the key and endpoint together. A `403` response concerns permissions or model access. Provider error messages are included in new diagnostics without printing the API key.
 

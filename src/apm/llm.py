@@ -27,13 +27,17 @@ class OpenAICompatibleClient:
         cache_path: Optional[Union[str, Path]] = None,
     ):
         self.model = model
-        self.api_key = api_key or os.environ.get("OPENAI_API_KEY")
+        self.api_key = (
+            api_key
+            or os.environ.get("OPENAI_API_KEY")
+            or os.environ.get("MOONSHOT_API_KEY")
+        )
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
         self.cache_path = str(cache_path) if cache_path else None
         self.calls: List[Dict[str, object]] = []
         if not self.api_key:
-            raise ValueError("Set OPENAI_API_KEY or pass api_key explicitly")
+            raise ValueError("Set OPENAI_API_KEY or MOONSHOT_API_KEY, or pass api_key explicitly")
         if self.cache_path:
             Path(self.cache_path).expanduser().resolve().parent.mkdir(parents=True, exist_ok=True)
             with sqlite3.connect(self.cache_path) as connection:
@@ -52,8 +56,9 @@ class OpenAICompatibleClient:
         request_body: Dict[str, object] = {
             "model": self.model,
             "messages": messages,
-            "temperature": temperature,
         }
+        if not self.model.lower().startswith("kimi-k3"):
+            request_body["temperature"] = temperature
         if json_object:
             request_body["response_format"] = {"type": "json_object"}
         cache_key = self._cache_key(messages, temperature, operation, json_object)
@@ -91,8 +96,8 @@ class OpenAICompatibleClient:
             )
             if error.code == 401:
                 message += (
-                    " Authentication failed. Check that OPENAI_API_KEY is valid for "
-                    "the provider selected by --base-url or OPENAI_BASE_URL."
+                    " Authentication failed. Check that OPENAI_API_KEY or MOONSHOT_API_KEY "
+                    "is valid for the provider selected by --base-url or OPENAI_BASE_URL."
                 )
             elif error.code == 403:
                 message += " Access was denied. Check provider permissions and model access."
