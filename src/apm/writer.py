@@ -158,7 +158,11 @@ class LLMWriter:
                     "Set explicit_correction only when the user changes or corrects earlier "
                     "information. Do not infer sensitive attributes, answer the user's question, "
                     "or store routine chit-chat. Return an empty candidates array when nothing "
-                    "should persist."
+                    "should persist. importance and confidence must be JSON numbers from 0 to 1, "
+                    "not qualitative strings. Example: {\"content\": \"User prefers tea.\", "
+                    "\"memory_type\": \"preference\", \"subject\": \"beverage\", "
+                    "\"scope\": \"global\", \"importance\": 0.5, \"confidence\": 0.95, "
+                    "\"explicit_correction\": false}."
                 ),
             },
             {
@@ -181,14 +185,12 @@ class LLMWriter:
             subject = str(item.get("subject", "")).strip().lower().replace(" ", "_")
             if not content or not subject:
                 raise ValueError("Memory candidates require content and subject")
-            correction = item.get("explicit_correction", False)
-            if not isinstance(correction, bool):
-                raise ValueError("explicit_correction must be boolean")
-            scope = scope_hint or str(item.get("scope", "global")).strip().lower()
+            correction = self._boolean(item.get("explicit_correction", False))
+            scope = scope_hint or str(item.get("scope") or "global").strip().lower()
             results.append(MemoryCandidate(
                 user_id=user_id,
                 content=content,
-                memory_type=MemoryType(str(item.get("memory_type", "preference")).lower()),
+                memory_type=self._memory_type(item.get("memory_type", "preference")),
                 subject=subject,
                 scope=scope or "global",
                 source_turn_id=source_turn_id,
@@ -201,7 +203,44 @@ class LLMWriter:
 
     @staticmethod
     def _unit_interval(value: object) -> float:
-        number = float(value)
+        qualitative = {
+            "low": 0.25,
+            "medium": 0.5,
+            "moderate": 0.5,
+            "high": 0.8,
+            "critical": 0.95,
+        }
+        if isinstance(value, str) and value.strip().lower() in qualitative:
+            number = qualitative[value.strip().lower()]
+        else:
+            try:
+                number = float(value)
+            except (TypeError, ValueError) as error:
+                raise ValueError(
+                    "importance and confidence must be numbers from 0 to 1 "
+                    "or low/medium/high/critical"
+                ) from error
         if not 0.0 <= number <= 1.0:
             raise ValueError("importance and confidence must be between 0 and 1")
         return number
+
+    @staticmethod
+    def _boolean(value: object) -> bool:
+        if isinstance(value, bool):
+            return value
+        if value in (0, 1):
+            return bool(value)
+        if isinstance(value, str) and value.strip().lower() in ("true", "false"):
+            return value.strip().lower() == "true"
+        raise ValueError("explicit_correction must be boolean")
+
+    @staticmethod
+    def _memory_type(value: object) -> MemoryType:
+        normalized = str(value).strip().lower()
+        aliases = {
+            "fact": "profile",
+            "user_preference": "preference",
+            "event": "episode",
+            "task": "commitment",
+        }
+        return MemoryType(aliases.get(normalized, normalized))

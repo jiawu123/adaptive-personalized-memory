@@ -123,6 +123,8 @@ export OPENAI_MODEL="kimi-k3.1-pro"
 
 Use a separate output file for each backbone model. Every compared method within one run uses the same model and configuration. Cache keys include the endpoint and model.
 
+The writer prompts for numeric importance/confidence and also accepts `low`, `medium`, `high`, and `critical` labels, numeric strings, common memory-type aliases, and string booleans for tolerant model-output parsing.
+
 ## Ablations
 
 ```bash
