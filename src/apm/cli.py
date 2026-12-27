@@ -7,10 +7,17 @@ import time
 from pathlib import Path
 from typing import Dict, Optional
 
+from .ablation import run_ablations
 from .agent import APMSystem
+from .benchmarks import (
+    load_locomo,
+    load_memoryagentbench_json,
+    parse_factconsolidation_context,
+)
 from .evaluation import run_structural_evaluation
 from .llm import LLMResponder, OpenAICompatibleClient
 from .models import PolicyConfig
+from .policy import run_validation_search
 from .store import SQLiteMemoryStore
 from .updater import LLMRelationClassifier
 from .writer import LLMWriter
@@ -20,6 +27,14 @@ def load_policy(path: Optional[str]) -> PolicyConfig:
     if not path:
         return PolicyConfig()
     return PolicyConfig.from_dict(json.loads(Path(path).read_text(encoding="utf-8")))
+
+
+def write_json(path: Optional[str], value: object) -> None:
+    if not path:
+        return
+    output = Path(path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def create_client(args: argparse.Namespace) -> Optional[OpenAICompatibleClient]:
@@ -125,6 +140,34 @@ def print_human_demo(result: Dict[str, object]) -> None:
     print(f"  Response: {result['scoped_case']['text']}")
 
 
+def benchmark_info(args: argparse.Namespace) -> Dict[str, object]:
+    if args.format == "locomo":
+        categories = (
+            [int(value) for value in args.categories.split(",")]
+            if args.categories else None
+        )
+        records = load_locomo(args.data, categories, args.limit_conversations)
+        return {
+            "format": "locomo",
+            "conversations": len(records),
+            "turns": sum(len(item.turns) for item in records),
+            "questions": sum(len(item.questions) for item in records),
+            "sample_ids": [item.sample_id for item in records],
+        }
+    records = load_memoryagentbench_json(args.data)
+    fact_statements = sum(
+        len(parse_factconsolidation_context(item.context))
+        for item in records if item.source.startswith("factconsolidation_")
+    )
+    return {
+        "format": "memoryagentbench-json",
+        "records": len(records),
+        "questions": sum(len(item.questions) for item in records),
+        "fact_statements": fact_statements,
+        "sources": sorted({item.source for item in records}),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="apm")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -157,14 +200,41 @@ def main() -> None:
     list_parser.add_argument("--db", default="apm.db")
     list_parser.add_argument("--user", required=True)
 
+    benchmark = subparsers.add_parser("benchmark-info", help="Validate a local benchmark file")
+    benchmark.add_argument("--format", choices=("locomo", "memoryagentbench"), required=True)
+    benchmark.add_argument("--data", required=True)
+    benchmark.add_argument("--categories", help="Comma-separated LoCoMo categories")
+    benchmark.add_argument("--limit-conversations", type=int)
+
     evaluate = subparsers.add_parser("evaluate", help="Run PreferenceShift evaluation")
     evaluate.add_argument("--data", default="data/preference_shift.json")
     evaluate.add_argument("--config")
     evaluate.add_argument("--output")
     evaluate.add_argument("--details", action="store_true")
+    evaluate.add_argument("--methods", help="Comma-separated none,recency,dense,apm")
+    evaluate.add_argument("--splits", help="Comma-separated development,validation,test")
     add_model_arguments(evaluate, memory=True)
 
+    ablate = subparsers.add_parser("ablate", help="Run APM component ablations")
+    ablate.add_argument("--data", default="data/preference_shift_80.json")
+    ablate.add_argument("--config")
+    ablate.add_argument("--output")
+    ablate.add_argument("--splits", help="Comma-separated development,validation,test")
+    add_model_arguments(ablate, memory=True)
+
+    tune = subparsers.add_parser("tune", help="Select a policy using validation scenarios only")
+    tune.add_argument("--data", default="data/preference_shift_80.json")
+    tune.add_argument("--config")
+    tune.add_argument("--candidates", default="configs/policy_candidates.json")
+    tune.add_argument("--stale-tolerance", type=float, default=0.0)
+    tune.add_argument("--output")
+    tune.add_argument("--policy-output")
+    add_model_arguments(tune, memory=True)
+
     args = parser.parse_args()
+    if args.command == "benchmark-info":
+        print(json.dumps(benchmark_info(args), indent=2, ensure_ascii=False))
+        return
     if args.command == "demo":
         result = run_demo(args)
         if args.json:
@@ -178,6 +248,8 @@ def main() -> None:
             args.data,
             load_policy(args.config),
             system_factory=lambda store: build_system(store, args, client),
+            methods=args.methods.split(",") if args.methods else ("none", "recency", "dense", "apm"),
+            splits=args.splits.split(",") if args.splits else None,
         )
         if client:
             result["llm_usage"] = client.usage_summary()
@@ -191,6 +263,54 @@ def main() -> None:
             output = Path(args.output)
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_text(full_output + "\n", encoding="utf-8")
+        return
+    if args.command == "ablate":
+        client = create_client(args)
+        def ablation_factory(store, policy, supersession_enabled):
+            system = build_system(store, args, client)
+            system.policy = policy
+            system.supersession_enabled = supersession_enabled
+            return system
+        result = run_ablations(
+            args.data,
+            load_policy(args.config),
+            ablation_factory,
+            splits=args.splits.split(",") if args.splits else None,
+        )
+        if client:
+            result["llm_usage"] = client.usage_summary()
+        summary = {
+            "delta_from_full": result["delta_from_full"],
+            "variants": {
+                name: {
+                    "state_accuracy": value["state_accuracy"],
+                    "metrics": value["metrics"]["apm"],
+                }
+                for name, value in result["ablation_variants"].items()
+            },
+        }
+        print(json.dumps(summary, indent=2, ensure_ascii=False))
+        write_json(args.output, result)
+        return
+    if args.command == "tune":
+        client = create_client(args)
+        candidates = json.loads(Path(args.candidates).read_text(encoding="utf-8"))
+        def policy_factory(store, policy):
+            system = build_system(store, args, client)
+            system.policy = policy
+            return system
+        result = run_validation_search(
+            args.data,
+            candidates,
+            load_policy(args.config),
+            policy_factory,
+            stale_tolerance=args.stale_tolerance,
+        )
+        if client:
+            result["llm_usage"] = client.usage_summary()
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        write_json(args.output, result)
+        write_json(args.policy_output, result["selected_config"])
         return
 
     store = SQLiteMemoryStore(args.db)

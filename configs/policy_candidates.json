@@ -1,0 +1,24 @@
+[
+  {
+    "name": "single_memory",
+    "k": 1,
+    "candidate_depth": 10,
+    "token_budget": 60
+  },
+  {
+    "name": "more_context",
+    "k": 5,
+    "candidate_depth": 30,
+    "token_budget": 200
+  },
+  {
+    "name": "strong_recency",
+    "w_recency": 0.5,
+    "w_similarity": 0.8
+  },
+  {
+    "name": "strong_scope",
+    "w_scope": 0.6,
+    "w_similarity": 0.8
+  }
+]

@@ -42,12 +42,14 @@ class HeuristicResponder:
             if "aisle" in joined:
                 return "I will look for an aisle seat."
         if "explain" in lower_query or "answer" in lower_query:
-            if "step-by-step" in joined:
-                return "For CSCI5120, I will explain each step."
-            if "detailed" in joined:
-                return "I will provide a detailed answer."
-            if "concise" in joined:
-                return "I will keep the answer concise."
+            for memory in selected:
+                content = memory.content.lower()
+                if "step-by-step" in content:
+                    return "For this course, I will explain each step."
+                if "detailed" in content:
+                    return "I will provide a detailed answer."
+                if "concise" in content:
+                    return "I will keep the answer concise."
         return "Relevant memory: " + " ".join(contents)
 
 
@@ -60,6 +62,7 @@ class APMSystem:
         updater: Optional[RuleBasedUpdateManager] = None,
         responder: Optional[object] = None,
         policy: Optional[PolicyConfig] = None,
+        supersession_enabled: bool = True,
     ):
         self.store = store
         self.embedder = embedder or HashingEmbedder()
@@ -67,6 +70,7 @@ class APMSystem:
         self.updater = updater or RuleBasedUpdateManager()
         self.responder = responder or HeuristicResponder()
         self.policy = policy or PolicyConfig()
+        self.supersession_enabled = supersession_enabled
 
     def observe(
         self,
@@ -108,7 +112,10 @@ class APMSystem:
             elif decision.relation == Relation.CONTRADICTS:
                 if decision.target_id is None:
                     raise ValueError("A contradiction decision requires a target memory")
-                new_memory = self.store.supersede(decision.target_id, memory)
+                if self.supersession_enabled:
+                    new_memory = self.store.supersede(decision.target_id, memory)
+                else:
+                    new_memory = self.store.add(memory)
                 results.append(UpdateResult(decision.relation, new_memory, decision.target_id))
             else:
                 inserted = self.store.add(memory)

@@ -2,7 +2,7 @@
 
 CSCI5120 Group 16 course project by Jia Wu. APM is an inspectable external-memory prototype for studying preference revision in long-horizon LLM agents.
 
-The current implementation is a deterministic reference pipeline. It supports explicit supersession, scoped preferences, budgeted retrieval, persistent SQLite storage, and structural comparisons with dense and recency baselines. It does not claim benchmark-level answer-quality results.
+The repository contains deterministic development checks and an OpenAI-compatible model pipeline. Development-suite outputs are implementation evidence, not claims of benchmark-level answer quality or superiority over commercial products.
 
 ## Implemented
 
@@ -11,18 +11,19 @@ The current implementation is a deterministic reference pipeline. It supports ex
 - `REFINES` transitions: global and context-specific preferences remain active together.
 - Duplicate confirmation without duplicate records.
 - Cosine candidate scoring with recency, importance, utility, type matching, scope matching, and token-budget packing.
-- Dense-history and recency-history baselines that retain superseded records for comparison.
-- A persistent CLI, an end-to-end demo, and twenty hand-authored PreferenceShift development scenarios.
+- No-memory, dense-history, and recency-history comparison modes.
 - Optional OpenAI-compatible memory extraction, relation classification, and response generation.
-- JSON responses with schema validation, scope guards for contradictions, and per-call token/latency logs.
-- Optional SQLite response caching with separate API-call and cache-hit counts.
-- Detailed evaluation artifacts with dataset hashes, selected memory IDs, response text, and per-scenario metrics.
+- JSON validation, contradiction scope guards, request caching, retries, timeout controls, RPM throttling, and token/latency logs.
+- Twenty hand-authored PreferenceShift scenarios and eighty template-based development scenarios with template-level data splits.
+- Component ablations and validation-gated policy selection with rollback.
+- LoCoMo and normalized MemoryAgentBench JSON/JSONL input loaders.
+- Exact Match, Substring Exact Match, and token-level F1 answer metrics.
 
 ## Requirements
 
-Python 3.9 or newer. The core pipeline uses only the Python standard library.
+Python 3.9 or newer. The core pipeline uses only the Python standard library. Large external datasets are not included.
 
-## Run the demo
+## Quickstart
 
 From the repository root:
 
@@ -30,18 +31,12 @@ From the repository root:
 PYTHONPATH=src python3 -m apm demo
 ```
 
-The demo covers two cases:
+The demo covers:
 
 1. `vegetarian → pescatarian`: the old diet record is superseded and excluded from APM retrieval.
 2. `concise answers + CSCI5120 step-by-step explanations`: both records remain active because their scopes differ.
 
-For JSON output:
-
-```bash
-PYTHONPATH=src python3 -m apm demo --json
-```
-
-## Use a persistent memory store
+Use a persistent store:
 
 ```bash
 PYTHONPATH=src python3 -m apm observe --db apm.db --user alice --turn t1 --text "I'm vegetarian."
@@ -50,70 +45,164 @@ PYTHONPATH=src python3 -m apm ask --db apm.db --user alice --query "Recommend di
 PYTHONPATH=src python3 -m apm list --db apm.db --user alice
 ```
 
-Use `--mode dense` or `--mode recency` on `ask` to compare retrieval behavior. These modes intentionally search the full stored history. `--mode none` disables memory.
+`--mode dense` and `--mode recency` search stored history, including superseded records. `--mode none` disables memory.
 
-For real response generation, set `OPENAI_API_KEY` and add `--model MODEL_NAME`. Add `--llm-memory` on `observe` or `evaluate` to use the same model for memory extraction and relation classification. `--base-url` can select an OpenAI-compatible endpoint. Add `--cache .cache/llm.sqlite3` to reuse identical responses. Without `--model`, the pipeline uses deterministic rules and a deterministic responder.
-
-`OPENAI_MODEL` and `OPENAI_BASE_URL` can replace the corresponding CLI flags. CLI values take precedence. The API key must belong to the provider selected by the base URL. `MOONSHOT_API_KEY` is also accepted when `OPENAI_API_KEY` is not set.
-
-For Kimi API:
+## Offline reproduction
 
 ```bash
-export OPENAI_API_KEY="your Kimi API key"
+python3 scripts/generate_preference_shift.py
+scripts/reproduce_offline.sh
+```
+
+The reproduction script runs the demo, both PreferenceShift datasets, four ablations, and validation-only policy search. It writes six ignored artifacts under `results/`.
+
+## PreferenceShift evaluation
+
+| File | Purpose |
+| --- | --- |
+| `data/preference_revision.json` | Six original smoke scenarios |
+| `data/preference_shift.json` | Twenty hand-authored development scenarios |
+| `data/preference_shift_80.json` | Eighty generated scenarios with template-level development/validation/test splits |
+
+Run the deterministic pipeline:
+
+```bash
+PYTHONPATH=src python3 -m apm evaluate \
+  --data data/preference_shift_80.json \
+  --config configs/default.json \
+  --output results/preference_shift_80_offline.json
+```
+
+Select methods or splits explicitly:
+
+```bash
+PYTHONPATH=src python3 -m apm evaluate \
+  --data data/preference_shift_80.json \
+  --methods dense,apm --splits development
+```
+
+Reported fields include state accuracy, gold-content retrieval, stale-selection rate, string-rule response pass rate, selected tokens, and model usage when enabled. String-rule response checks are not LLM-judge scores. The generated 80-scenario file is pipeline-development data and still requires manual validation before being used as a final research test set.
+
+## Model-backed experiments
+
+Set `OPENAI_API_KEY`, select a model, and add `--llm-memory` to enable model-based writing and relation classification:
+
+```bash
+PYTHONPATH=src python3 -m apm evaluate \
+  --data data/preference_shift_80.json \
+  --model MODEL_NAME \
+  --base-url PROVIDER_OPENAI_COMPATIBLE_URL \
+  --llm-memory \
+  --cache .cache/llm.sqlite3 \
+  --timeout 300 --retries 3 \
+  --output results/preference_shift_llm.json
+```
+
+For DeepSeek Flash:
+
+```bash
+export OPENAI_API_KEY="your DeepSeek API key"
+PYTHONPATH=src python3 -m apm evaluate \
+  --data data/preference_shift_80.json \
+  --model deepseek-flash \
+  --base-url https://api.deepseek.com \
+  --llm-memory \
+  --cache .cache/llm.sqlite3 \
+  --output results/preference_shift_deepseek.json
+```
+
+For Kimi Open Platform:
+
+```bash
+export OPENAI_API_KEY="your Kimi Open Platform API key"
 export OPENAI_BASE_URL="https://api.moonshot.cn/v1"
 export OPENAI_MODEL="kimi-k3.1-pro"
 ```
 
-Kimi K3 and K3.1 models use a fixed temperature. The client omits the temperature field for these model names, as required by the Kimi API compatibility documentation.
+`OPENAI_MODEL` and `OPENAI_BASE_URL` replace the corresponding flags. CLI values take precedence. `MOONSHOT_API_KEY` is accepted when `OPENAI_API_KEY` is unset. Keys and endpoints must belong to the same provider. Kimi K3 and K3.1 model names omit the temperature field because these models use fixed temperature.
 
-A `401 Unauthorized` response means that the provider rejected authentication. Check the key and endpoint together. A `403` response concerns permissions or model access. Provider error messages are included in diagnostics without printing the API key.
+Use a separate output file for each backbone model. Every compared method within one run uses the same model and configuration. Cache keys include the endpoint and model.
 
-Interrupted responses, connection failures, timeouts, and malformed HTTP JSON responses are retried twice by default. Each request has a 180-second timeout. Adjust them with `--timeout 300 --retries 3` when needed. Successful requests are reused when `--cache` points to the same SQLite file. Evaluation logs include attempts and request retry counts.
-
-For provider RPM limits, set `--rpm` below the account limit. For example, an account limited to 3 requests per minute can use `--rpm 2 --retries 5`. Rate-limit responses respect numeric `Retry-After` headers and otherwise use capped exponential backoff. Billing errors such as insufficient balance fail immediately instead of retrying.
-
-Example with a model-backed write path:
+## Ablations
 
 ```bash
-PYTHONPATH=src python3 -m apm observe \
-  --db apm.db --user alice --turn t3 \
-  --text "I prefer tea now." \
-  --model MODEL_NAME --llm-memory
+PYTHONPATH=src python3 -m apm ablate \
+  --data data/preference_shift_80.json \
+  --config configs/default.json \
+  --output results/ablations.json
 ```
 
-## Structural evaluation
+Variants:
+
+- `full`
+- `no_supersession`
+- `no_recency_importance`
+- `no_utility`
+
+Use `--splits test` only after the configuration is frozen. The output contains per-scenario responses and deltas from full APM.
+
+## Validation-only policy selection
 
 ```bash
-PYTHONPATH=src python3 -m apm evaluate --data data/preference_shift.json
+PYTHONPATH=src python3 -m apm tune \
+  --data data/preference_shift_80.json \
+  --config configs/default.json \
+  --candidates configs/policy_candidates.json \
+  --output results/policy_tuning.json \
+  --policy-output results/tuned_policy.json
+```
+
+The controller evaluates only the `validation` split. A candidate is promoted only when the primary response metric improves without stale-memory error increasing beyond `--stale-tolerance`. Versions and rollback are supported. The selected configuration can then be evaluated on the frozen test split:
+
+```bash
 PYTHONPATH=src python3 -m apm evaluate \
-  --data data/preference_shift.json \
-  --output results/preference_shift_rules.json
+  --data data/preference_shift_80.json \
+  --config results/tuned_policy.json \
+  --splits test
 ```
 
-Run the complete LLM pipeline and save every response, selected memory, and model call log:
+Add model flags to `ablate` or `tune` for model-backed experiments. Use the same cache file to avoid repeating identical calls.
+
+## Public benchmark inputs
+
+### LoCoMo
+
+Download `data/locomo10.json` from the [official LoCoMo repository](https://github.com/snap-research/locomo), then validate the local file:
 
 ```bash
-PYTHONPATH=src python3 -m apm evaluate \
-  --data data/preference_shift.json \
-  --model MODEL_NAME --llm-memory \
-  --cache .cache/llm.sqlite3 \
-  --output results/preference_shift_llm.json
+PYTHONPATH=src python3 -m apm benchmark-info \
+  --format locomo \
+  --data /path/to/locomo10.json \
+  --categories 1,2 \
+  --limit-conversations 1
 ```
 
-The twenty included scenarios are synthetic development cases, not a published benchmark. The reported metrics are limited to:
+The loader handles multi-session dialogue turns, speaker names, session timestamps, QA answers, evidence IDs, and categories.
 
-- state accuracy against expected active and superseded records;
-- gold-content retrieval rate;
-- stale-selection rate;
-- response pass rate under explicit string-matching rules;
-- selected-token count;
-- model token usage and latency when the LLM pipeline is enabled.
+### MemoryAgentBench
 
-The string-matching response metric is not an LLM-judge score. Development-suite results are not evidence of superiority over commercial products. The earlier six-scenario file remains available as `data/preference_revision.json`.
+The [official MemoryAgentBench repository](https://github.com/HUST-AI-HYZ/MemoryAgentBench) distributes evaluation records through external datasets. Export records to JSON arrays or JSONL with `context`, `questions`, `answers`, and `metadata`, then run:
 
-## Configuration
+```bash
+PYTHONPATH=src python3 -m apm benchmark-info \
+  --format memoryagentbench \
+  --data /path/to/records.jsonl
+```
 
-`configs/default.json` contains retrieval depth, `k`, token budget, recency scale, and ranking weights. Pass it with `--config` on `demo`, `ask`, or `evaluate`.
+Parquet conversion is intentionally separate from the zero-dependency core. The loader supports normalized records, and the FactConsolidation parser validates numbered statements and duplicate serials.
+
+`apm.metrics` provides normalized Exact Match, Substring Exact Match, and token F1 for generated answers.
+
+## Configuration and API troubleshooting
+
+`configs/default.json` contains retrieval depth, `k`, token budget, recency scale, and ranking weights.
+
+- `401`: check the key and provider endpoint together.
+- `403`: check provider permissions and model access.
+- `429`: distinguish insufficient balance from RPM/concurrency limits. For an account limited to 3 RPM, use `--rpm 2 --retries 5`.
+- `IncompleteRead` or timeout: retry with the same cache and optionally `--timeout 300 --retries 3`.
+
+Rate-limit responses respect numeric `Retry-After` headers and otherwise use capped exponential backoff. Billing errors fail immediately. Evaluation logs record attempts, request retries, API calls, cache hits, tokens, and latency.
 
 ## Architecture
 
@@ -123,7 +212,7 @@ User turn → Memory Writer → Relation Classifier → SQLiteMemoryStore
 Query → Embedding → Filter → Rank → Token packing → Responder
 ```
 
-The main extension points are `writer.py`, `updater.py`, `embeddings.py`, and the responder interface in `agent.py`. The next research stages are real-model PreferenceShift runs, public benchmark loaders, semantic answer-quality evaluation, ablations, and validation-only policy adaptation.
+The main extension points are `writer.py`, `updater.py`, `embeddings.py`, and the responder interface in `agent.py`. Next research stages are real-model PreferenceShift runs, manual scenario validation, full public-benchmark execution, semantic/LLM-judge evaluation, and final result analysis.
 
 ## Repository status
 

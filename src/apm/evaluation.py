@@ -3,7 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
-from typing import Callable, Dict, List, Optional, Union
+from typing import Callable, Dict, List, Optional, Sequence, Union
 
 from .agent import APMSystem
 from .models import Memory, MemoryStatus, PolicyConfig
@@ -17,10 +17,20 @@ def run_structural_evaluation(
     data_path: Union[str, Path],
     policy: Optional[PolicyConfig] = None,
     system_factory: Optional[Callable[[SQLiteMemoryStore], APMSystem]] = None,
+    methods: Sequence[str] = METHODS,
+    splits: Optional[Sequence[str]] = None,
 ) -> Dict[str, object]:
     path = Path(data_path)
     raw = path.read_bytes()
     scenarios = json.loads(raw.decode("utf-8"))["scenarios"]
+    if splits is not None:
+        selected_splits = set(splits)
+        scenarios = [item for item in scenarios if item.get("split", "development") in selected_splits]
+    unknown_methods = set(methods) - set(METHODS)
+    if unknown_methods:
+        raise ValueError(f"Unknown evaluation methods: {sorted(unknown_methods)}")
+    if not scenarios:
+        raise ValueError("No scenarios matched the requested splits")
     totals = {
         method: {
             "scenarios": 0,
@@ -31,7 +41,7 @@ def run_structural_evaluation(
             "response_cases": 0,
             "response_passes": 0,
         }
-        for method in METHODS
+        for method in methods
     }
     state_checks = 0
     details = []
@@ -60,7 +70,7 @@ def run_structural_evaluation(
             "split": scenario.get("split", "development"),
             "state_correct": state_correct,
         }
-        for method in METHODS:
+        for method in methods:
             result = system.answer(
                 user_id=user_id,
                 query=scenario["query"],
@@ -119,6 +129,8 @@ def run_structural_evaluation(
         "evaluation_type": "preference_shift_structural_and_rule_scored",
         "data_path": str(path),
         "data_sha256": hashlib.sha256(raw).hexdigest(),
+        "methods": list(methods),
+        "splits": list(splits) if splits is not None else None,
         "state_accuracy": _divide(state_checks, len(scenarios)),
         "metrics": metrics,
         "details": details,
