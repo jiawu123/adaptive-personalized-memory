@@ -1,5 +1,31 @@
 # TA Demonstration Guide
 
+## 0. Three-minute live demonstration
+
+Run from the repository root:
+
+```bash
+scripts/live_demo.sh
+```
+
+No API key, network connection, or pre-existing database is required. The script creates a temporary database and removes it on exit.
+
+Suggested narration:
+
+1. **First minute:** the vegetarian record is inserted, then the pescatarian correction triggers `CONTRADICTS`.
+2. **Second minute:** point out `active` versus `superseded`; APM selects only the current diet record, while dense history can select both.
+3. **Third minute:** show that concise answers globally and CSCI5120 step-by-step explanations remain active through `REFINES`, then show the persistent-store proof.
+
+The key sentence is: "The old preference remains auditable but is excluded from ordinary APM retrieval."
+
+If a shell-script execution issue occurs, use the equivalent built-in command:
+
+```bash
+PYTHONPATH=src python3 -m apm demo
+```
+
+For a model-backed result, show `results/preference_shift_deepseek_v3.json` after the local behavior demo. A live API call is optional and is not required for the demonstration.
+
 ## 1. One-command demo
 
 ```bash

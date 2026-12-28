@@ -10,6 +10,8 @@
 
 Google Slides access: **Anyone with the link — Viewer**, verified with an unauthenticated request.
 
+The local PPTX/PDF now include the product-positioning slide. Re-import the local PPTX into Google Slides before presenting online if the online deck has not been synchronized.
+
 ## Included materials
 
 - Complete Python source code under `src/apm/`.
@@ -18,7 +20,7 @@ Google Slides access: **Anyone with the link — Viewer**, verified with an unau
 - Raw result JSON files and `results/summary.md`.
 - Final project report at `docs/FINAL_REPORT.md`.
 - Editable slide deck at `materials/CSCI5120_Group16_Final_Presentation.pptx`.
-- Twelve-page PDF export at `materials/CSCI5120_Group16_Final_Presentation.pdf`.
+- Thirteen-page PDF export at `materials/CSCI5120_Group16_Final_Presentation.pdf`.
 - Presentation notes and architecture/result figures under `materials/`.
 - TA demonstration steps at `docs/DEMO_GUIDE.md`.
 - Setup, CLI, model-backed experiments, and external-dataset instructions in `README.md`.
