@@ -10,7 +10,7 @@
 
 Google Slides access: **Anyone with the link — Viewer**, verified with an unauthenticated request.
 
-The local PPTX/PDF now include the product-positioning slide. Re-import the local PPTX into Google Slides before presenting online if the online deck has not been synchronized.
+The online Google Slides deck is synchronized with the local 13-page PPTX/PDF, including the product-positioning slide. The final online save status was verified as **Saved to Drive**.
 
 ## Included materials
 
